@@ -1,0 +1,3 @@
+proposal_id,proposal_date,effective_season,cap_usd,floor_usd,floor_min_single_season_pct,floor_window_seasons,payroll_basis,source_url
+MLB_2026_11_03,2026-11-03,2028,258200000,180200000,0.90,3,CBT payroll (AAV basis),https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target
+MLB_2026_05_28,2026-05-28,2027,245300000,171200000,,,CBT payroll (AAV basis),https://www.mlb.com/news/mlb-makes-initial-economic-proposal-for-new-cba

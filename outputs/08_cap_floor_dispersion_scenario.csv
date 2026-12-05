@@ -1,0 +1,4 @@
+scenario,league_payroll_b,avg_payroll_m,top_to_bottom_ratio,coeff_of_variation,payroll_gini
+A. Actual 2026,6.281,209.4,5.13,0.409,0.229
+B. Band at 90% floor minimum,6.219,207.3,1.59,0.199,0.109
+C. Full band (floor to cap),6.435,214.5,1.43,0.157,0.085

@@ -1,0 +1,31 @@
+team,team_name,division_name,cbt_payroll_2026_m,wins_2026,postseason_2026,band_status,raise_to_floor_m,raise_to_floor_pct,raise_to_90pct_min_m,cut_to_cap_m,floor_gap_rank
+MIA,Miami Marlins,National League East,84.4,80,f,Below floor,95.8,113.6,77.8,0.0,1
+CLE,Cleveland Guardians,American League Central,91.0,85,t,Below floor,89.2,98.1,71.2,0.0,2
+STL,St. Louis Cardinals,National League Central,107.2,77,f,Below floor,73.0,68.1,55.0,0.0,3
+TB,Tampa Bay Rays,American League East,113.2,98,t,Below floor,67.0,59.1,49.0,0.0,4
+CWS,Chicago White Sox,American League Central,117.6,84,t,Below floor,62.6,53.2,44.6,0.0,5
+WSH,Washington Nationals,National League East,123.2,77,f,Below floor,57.0,46.3,39.0,0.0,6
+MIN,Minnesota Twins,American League Central,137.9,77,f,Below floor,42.3,30.7,24.3,0.0,7
+COL,Colorado Rockies,National League West,138.4,58,f,Below floor,41.8,30.2,23.8,0.0,8
+PIT,Pittsburgh Pirates,National League Central,139.3,82,f,Below floor,40.9,29.4,22.9,0.0,9
+ATH,Athletics,American League West,144.6,64,f,Below floor,35.6,24.6,17.5,0.0,10
+CIN,Cincinnati Reds,National League Central,149.9,75,f,Below floor,30.3,20.2,12.2,0.0,11
+MIL,Milwaukee Brewers,National League Central,153.9,103,t,Below floor,26.3,17.1,8.3,0.0,12
+KC,Kansas City Royals,American League Central,186.5,69,f,Inside band,0.0,0.0,0.0,0.0,
+LAA,Los Angeles Angels,American League West,194.8,62,f,Inside band,0.0,0.0,0.0,0.0,
+SEA,Seattle Mariners,American League West,205.7,76,f,Inside band,0.0,0.0,0.0,0.0,
+TEX,Texas Rangers,American League West,215.1,80,f,Inside band,0.0,0.0,0.0,0.0,
+BAL,Baltimore Orioles,American League East,217.7,79,f,Inside band,0.0,0.0,0.0,0.0,
+SF,San Francisco Giants,National League West,225.9,65,f,Inside band,0.0,0.0,0.0,0.0,
+DET,Detroit Tigers,American League Central,234.3,76,f,Inside band,0.0,0.0,0.0,0.0,
+AZ,Arizona Diamondbacks,National League West,234.4,86,f,Inside band,0.0,0.0,0.0,0.0,
+HOU,Houston Astros,American League West,234.9,81,t,Inside band,0.0,0.0,0.0,0.0,
+ATL,Atlanta Braves,National League East,257.5,94,t,Inside band,0.0,0.0,0.0,0.0,
+SD,San Diego Padres,National League West,264.6,91,t,Above cap,0.0,0.0,0.0,6.4,
+CHC,Chicago Cubs,National League Central,269.2,89,t,Above cap,0.0,0.0,0.0,11.0,
+BOS,Boston Red Sox,American League East,271.2,87,t,Above cap,0.0,0.0,0.0,13.0,
+TOR,Toronto Blue Jays,American League East,315.0,79,f,Above cap,0.0,0.0,0.0,56.8,
+PHI,Philadelphia Phillies,National League East,322.2,88,t,Above cap,0.0,0.0,0.0,64.0,
+NYY,New York Yankees,American League East,340.2,93,t,Above cap,0.0,0.0,0.0,82.0,
+NYM,New York Mets,National League East,357.9,74,f,Above cap,0.0,0.0,0.0,99.7,
+LAD,Los Angeles Dodgers,National League West,433.1,100,t,Above cap,0.0,0.0,0.0,174.9,

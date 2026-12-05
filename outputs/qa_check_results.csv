@@ -1,0 +1,23 @@
+check_id,check_name,layer,severity,failing_rows,status,detail
+C01,Every season has exactly 30 parsed Spotrac payroll rows,stg,error,0,PASS,
+C02,Every Spotrac team code maps to exactly one franchise for its season,core,error,0,PASS,
+C03,No payroll rows lost between staging and core,core,error,0,PASS,
+C04,Payroll and results facts cover the same franchise-seasons (full outer join orphans),core,error,0,PASS,
+C05,Mart has 180 rows (30 clubs x 6 seasons) and one row per franchise-season,mart,error,0,PASS,
+C06,Cap/floor exposure view is unique per proposal x club (guards against join fan-out),mart,error,0,PASS,
+C07,Mart six-season totals tie back to the core facts (payroll dollars and wins),mart,error,0,PASS,
+F01,Athletics relocation (OAK -> ATH) keeps one continuous franchise across 6 seasons,core,error,0,PASS,ATH -> OAK
+R01,League wins equal league losses every season,core,error,0,PASS,
+R02,League run differential nets to zero every season,core,error,0,PASS,
+R03,Run differential equals runs scored minus runs allowed,core,error,0,PASS,
+R04,Exactly one World Series champion per season,core,error,0,PASS,
+R05,"Postseason field size matches format (10 clubs in 2021, 12 from 2022)",core,error,0,PASS,
+R06,Every division champion made the postseason,core,error,0,PASS,
+R07,"Clubs that finished short of 162 games (unplayed rainouts, not data loss)",core,warn,6,WARN,"2021:ATL=161, 2021:COL=161, 2024:CLE=161, 2024:HOU=161, 2026:NYY=161, 2026:BAL=161"
+V01,CBT payroll is within a plausible band ($30M-$500M),core,error,0,PASS,
+V02,Tax status agrees with payroll vs threshold (Non-Tax <=> at or under threshold),core,error,0,PASS,
+V03,Estimated tax bill is positive only for clubs over the threshold,core,error,0,PASS,
+V04,Listed payroll components never exceed total CBT payroll,core,error,0,PASS,
+X01,Spotrac W-L record matches official MLB Stats API record,core,error,0,PASS,
+X02,Modeled below-floor and above-cap club lists match MLB's published lists exactly,mart,error,0,PASS,
+X03,Modeled floor/cap dollar totals within 5% of MLB's published totals,mart,warn,0,PASS,cap: modeled $507.8M vs MLB $528.0M (-3.8%); floor: modeled $661.8M vs MLB $636.0M (+4.1%)

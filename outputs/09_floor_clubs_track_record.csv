@@ -1,0 +1,13 @@
+team,team_name,payroll_2026_m,avg_payroll_index_6yr,avg_wins_6yr,postseason_apps_6yr,wins_vs_expectation_6yr,payroll_trend_m_per_yr,raise_to_floor_pct
+MIL,Milwaukee Brewers,153.9,0.80,94.3,5,96.5,2.6,17.1
+TB,Tampa Bay Rays,113.2,0.60,90.0,4,90.1,0.7,59.1
+CLE,Cleveland Guardians,91.0,0.57,85.5,4,67.5,7.5,98.1
+STL,St. Louis Cardinals,107.2,0.94,82.0,2,6.6,-14.2,68.1
+CIN,Cincinnati Reds,149.9,0.72,77.0,1,-0.1,2.7,20.2
+MIA,Miami Marlins,84.4,0.56,73.5,1,-5.2,-2.4,113.6
+MIN,Minnesota Twins,137.9,0.84,77.8,1,-7.4,-4.3,30.7
+PIT,Pittsburgh Pirates,139.3,0.52,71.3,0,-11.7,14.9,29.4
+ATH,Athletics,144.6,0.53,67.5,0,-36.0,10.6,24.6
+CWS,Chicago White Sox,117.6,0.86,70.0,2,-59.2,-21.1,53.2
+WSH,Washington Nationals,123.2,0.79,67.5,0,-66.8,-9.5,46.3
+COL,Colorado Rockies,138.4,0.84,60.5,0,-109.5,0.2,30.2
