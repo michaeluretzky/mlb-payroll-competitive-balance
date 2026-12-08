@@ -460,6 +460,7 @@ createdb mlb_cba
 PGDATABASE=mlb_cba ./scripts/build.sh          # verify input checksums, rebuild, run checks, write outputs/
 PGDATABASE=mlb_cba ./scripts/mutation_test.sh  # prove the checks catch defects
 python3 scripts/make_charts.py                 # redraw charts from outputs/
+python3 scripts/make_social_card.py            # redraw the link-preview card
 ```
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` runs the build and mutation tests against a fresh PostgreSQL service on every push, then fails if any committed output differs from the rebuilt one.
