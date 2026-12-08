@@ -28,6 +28,7 @@ SOURCES = {
     "floor_cap_by_club": "Source: Spotrac 2026 luxury-tax payroll; proposal terms from AP and MLB.com. Orange: below the proposed floor. Blue: above the proposed cap. Shaded band: between the two.",
     "spending_concentration": "Source: Cot's Baseball Contracts. Blue marks 2026. Orange hatching marks the 60-game 2020 season.",
     "cardinals_payroll_index": "Source: Cot's Baseball Contracts. 1.0x is the league-average opening-day payroll. Orange shading marks seasons below average; the open marker is 2020.",
+    "contract_length_limit": "Source: Baseball-Reference (bWAR); contract terms from AP, ESPN and MLB.com (data/reference/notable_contracts.csv). Pay is headline AAV, with 2020 prorated. Orange: pay after year five that returned no value. Blue: pay after year five that did.",
     "policy_scenarios": "Source: author's static scenarios on 2026 luxury-tax payroll (sql/analysis/18_policy_scenarios.sql). Assumes full compliance and no other changes.",
 }
 TABLE_CAPTIONS = {
@@ -36,6 +37,7 @@ TABLE_CAPTIONS = {
     6: "Opening-day payroll, in-season changes and winning",
     7: "Payroll and winning by season, 2021-2026",
     13: "Deferred salary on the largest contracts",
+    15: "Contract value before and after year five",
 }
 
 # Figures: number them, use alt text as caption, add a source note. The lead chart sits in the header.

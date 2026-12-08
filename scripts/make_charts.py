@@ -176,4 +176,24 @@ ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.
 ax.set_xlabel("Highest / lowest club payroll")
 save(fig, "policy_scenarios")
 
+# Contract length: pay in years 1-5 vs after year 5, with bWAR in each part
+k = [x for x in rows("outputs/22_contract_length_limit.csv") if int(x["seasons_after_5_through_2026"]) > 0]
+nm = [f'{x["player"]} ({x["contract_years"]} yrs)' for x in k]
+p15 = [float(x["pay_years_1_5_m"]) for x in k]; pa5 = [float(x["pay_after_5_m"]) for x in k]
+w15 = [float(x["bwar_years_1_5"]) for x in k]; wa5 = [float(x["bwar_after_5"]) for x in k]
+fig, ax = plt.subplots(figsize=(9.6, 3.6))
+ax.grid(axis="x", color=GRID); ax.grid(axis="y", visible=False)
+good = [w > 0 for w in wa5]
+ax.barh(range(len(k)), p15, color=LIGHT, height=.62, label="Pay, years 1-5")
+ax.barh(range(len(k)), pa5, left=p15, color=[BLUE if g else ORANGE for g in good], height=.62)
+ax.invert_yaxis(); ax.set_yticks(range(len(k))); ax.set_yticklabels(nm, color=INK, fontsize=10.5)
+for i in range(len(k)):
+    ax.text(p15[i] / 2, i, f"{w15[i]:+.1f} bWAR".replace("+0.0", "0.0").replace("-", "\u2212"), va="center", ha="center", fontsize=9.5, color=INK)
+    ax.text(p15[i] + pa5[i] + 4, i, f"\\${pa5[i]:.0f}M for {wa5[i]:+.1f} bWAR".replace("+0.0", "0.0").replace("-", "\u2212"),
+            va="center", fontsize=10, weight="bold", color=BLUE if good[i] else ORANGE)
+ax.set_xlim(0, 330); ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", length=0)
+ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"\\${v:.0f}M"))
+ax.set_xlabel("Salary paid at headline AAV, through 2026 (grey: years 1-5; color: after year 5)")
+save(fig, "contract_length_limit")
+
 print("charts written")

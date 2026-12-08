@@ -37,6 +37,7 @@ MLB locked out its players at 12:01 a.m. ET on December 2, 2026, after the colle
 - Low payrolls are not explained by low revenue alone. In 2025, MLB clubs spent 49.1% of Forbes-estimated revenue on luxury-tax payroll. Miami (27.2%), Pittsburgh (32.9%), Tampa Bay (35.7%), the Athletics (36.9%) and Cleveland (38.0%) spent the lowest shares, and Forbes estimates each had positive operating income.
 - The Cardinals' gap is new. St. Louis spent at or above the league average on opening day every season from 2006 to 2024, then fell to 0.57x in 2026, its lowest in 21 seasons. It now needs +$73.0M (+68%) to reach the floor.
 - A floor does most of the work without a cap. A floor alone would cut the top-to-bottom payroll ratio from 5.13x to 2.40x and add $662M of player pay. MLB's cap-and-floor would cut it to 1.43x, but also remove $508M from the top clubs. The 2026 luxury tax ($490M) would cover about 74% of the floor gap.
+- A contract-length limit works without a cap. MLB's proposal would hold free agents who change teams to five years (six to re-sign). In the study's long contracts, the four failed deals paid $290.9M after year five for -2.3 bWAR combined. A limit cuts that tail risk but not early injury risk, and it ends deals that work, such as Betts's.
 - A cap has real costs. The NHL lost its entire 2004-05 season over one and locked out again in 2012-13, and its players gave up pay through escrow. MLB's last cap proposal, in 1994, cost the World Series.
 - Headline contract values overstate what counts, and long deals are risky. Ohtani's $700M deal counts about $46M a year toward the tax, not $70M. On Baseball-Reference WAR, the Rendon, Strasburg and Chris Davis deals each returned $176M-$228M less than their cost at market rates.
 
@@ -328,6 +329,29 @@ The three healthy stars returned more than they cost. The three worst deals lost
 
 `sql/analysis/17_injured_and_dead_money.sql` uses Spotrac's payroll components. From 2021 to 2025, 24%-31% of league luxury-tax payroll went to injured players or retained salary for players no longer on the roster. In 2023, that share was 73.7% for the Angels and 41.9% for the Cardinals. The 2026 figure (19.7%) is lower partly because Spotrac's end-of-season snapshot lists less retained salary.
 
+#### What a five-year limit would have changed
+
+MLB's cap proposal would limit a free agent who changes teams to five contract years, and a player re-signing with his own club to six ([AP](https://apnews.com/article/mlb-lockout-proposals-ba6e73f6dfbf485817639e446f088991), [CBS Sports](https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/)). Other leagues already limit length. NBA contracts run at most five years with a player's own team and four elsewhere ([NBA CBA 101](https://cms.nba.com/wp-content/uploads/sites/4/2024/11/2024-25-CBA-101.pdf)). The NHL's new agreement cut its limits from eight and seven years to seven and six starting in 2026-27 ([NHL.com](https://www.nhl.com/news/nhl-new-collective-bargaining-agreement-details)).
+
+`sql/analysis/22_contract_length_limit.sql` splits each long contract in the study into years 1-5 and years 6 and later (seasons through 2026, paid at headline AAV):
+
+![Pay and Baseball-Reference WAR after year five of each long contract, through 2026](docs/img/contract_length_limit.png)
+
+| Player | Contract years | bWAR, years 1-5 | Pay, years 1-5 | Seasons after year 5 | bWAR after year 5 | Pay after year 5 |
+|---|---|---|---|---|---|---|
+| Albert Pujols (LAA) | 10 | 14.9 | $120.0M | 5 | -2.3 | $104.9M |
+| Anthony Rendon (LAA) | 7 | 3.9 | $153.0M | 2 | 0.0 | $70.0M |
+| Stephen Strasburg (WSH) | 7 | -0.5 | $153.0M | 2 | 0.0 | $70.0M |
+| Chris Davis (BAL) | 7 | -2.8 | $100.5M | 2 | 0.0 | $46.0M |
+| Mookie Betts (LAD) | 12 | 28.9 | $152.1M | 1 | 3.8 | $30.4M |
+
+- **The limit removes the tail.** The four failed deals paid $290.9M after year five for -2.3 bWAR combined. Pujols is the clearest case: 14.9 bWAR in years 1-5, then -2.3 over the last five seasons. This fits the general aging pattern: a player past 30 loses about 0.5 WAR a year on average ([FanGraphs Sabermetrics Library](https://library.fangraphs.com/principles/aging-curve/)).
+- **It does not remove injury risk.** Rendon, Strasburg and Davis were already failing inside the first five years ($406.5M for 0.6 bWAR combined). A shorter term limits how long a bad deal lasts, not whether it goes bad.
+- **It cuts both ways.** Betts was still worth more than his pay in year six, and Ohtani and Freeman have produced 23+ bWAR each so far. A limit ends deals that work as well as deals that fail, and it takes long-term security from players. The union called the proposal part of "a litany of additional restrictions on player rights" ([CBS Sports](https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/)).
+- **It interacts with the tax** (inference, not modeled). Long terms and deferrals spread a contract's value and lower its luxury-tax AAV. Ohtani's deal counts about $46M a year, not $70M. Fewer years for the same money means a higher AAV, so the biggest payrolls would reach the tax thresholds sooner.
+
+These are eight hand-picked contracts, not a random sample, and the split assumes a player would have signed the shorter deal at the same AAV. In practice, a shorter deal would likely pay more per year.
+
 ### 11. Cardinals deep dive
 
 ![Cardinals opening-day payroll relative to the league average, 2006-2026](docs/img/cardinals_payroll_index.png)
@@ -392,6 +416,7 @@ The NHL's experience shows what a cap can cost: lost seasons, escrow and constan
 
 - **A revenue-linked floor**, such as 50% of each club's revenue, so the requirement fits each market.
 - **Revenue sharing tied to spending.** The 2012-2016 CBA required revenue-sharing recipients to keep a 40-man payroll at least 25% larger than the amount they received ([Cot's CBA history](https://legacy.baseballprospectus.com/compensation/cots/league-info/cba-history/)). Bringing that back is a precedent both sides have already agreed to once.
+- **A limit on guaranteed years, as its own rule.** MLB ties its five- and six-year limits to the cap, but a length limit does not need one. The NBA and the NHL both use one, and the NHL just shortened its own. It cuts the dead-money years shown by Pujols, Rendon, Strasburg and Davis, and it raises the luxury-tax AAV of the biggest deals. Players would want something back, such as the earlier free agency for players aged 30 and older that the union proposed and MLB has said it would accept as part of a cap.
 - **Higher luxury-tax rates at the top**, with the money directed to the floor. The 2026 tax bill alone would cover most of the floor gap.
 
 ## The lockout and minor leaguers
@@ -447,7 +472,7 @@ data/reference/      curated reference data (crosswalk, thresholds, proposals, c
 data/SHA256SUMS      checksums for every input file
 sql/00-04_*.sql      schemas, raw tables, staging, core model, marts
 sql/tests/           data-quality checks
-sql/analysis/        21 analysis queries, one CSV each in outputs/
+sql/analysis/        22 analysis queries, one CSV each in outputs/
 scripts/             build, mutation-test and chart scripts
 outputs/             query results and QA results
 docs/                published report (index.html), data dictionary, QA log, charts

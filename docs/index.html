@@ -186,6 +186,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li>Low payrolls are not explained by low revenue alone. In 2025, MLB clubs spent 49.1% of Forbes-estimated revenue on luxury-tax payroll. Miami (27.2%), Pittsburgh (32.9%), Tampa Bay (35.7%), the Athletics (36.9%) and Cleveland (38.0%) spent the lowest shares, and Forbes estimates each had positive operating income.</li>
 <li>The Cardinals' gap is new. St. Louis spent at or above the league average on opening day every season from 2006 to 2024, then fell to 0.57x in 2026, its lowest in 21 seasons. It now needs +$73.0M (+68%) to reach the floor.</li>
 <li>A floor does most of the work without a cap. A floor alone would cut the top-to-bottom payroll ratio from 5.13x to 2.40x and add $662M of player pay. MLB's cap-and-floor would cut it to 1.43x, but also remove $508M from the top clubs. The 2026 luxury tax ($490M) would cover about 74% of the floor gap.</li>
+<li>A contract-length limit works without a cap. MLB's proposal would hold free agents who change teams to five years (six to re-sign). In the study's long contracts, the four failed deals paid $290.9M after year five for -2.3 bWAR combined. A limit cuts that tail risk but not early injury risk, and it ends deals that work, such as Betts's.</li>
 <li>A cap has real costs. The NHL lost its entire 2004-05 season over one and locked out again in 2012-13, and its players gave up pay through escrow. MLB's last cap proposal, in 1994, cost the World Series.</li>
 <li>Headline contract values overstate what counts, and long deals are risky. Ohtani's $700M deal counts about $46M a year toward the tax, not $70M. On Baseball-Reference WAR, the Rendon, Strasburg and Chris Davis deals each returned $176M-$228M less than their cost at market rates.</li>
 </ul>
@@ -1079,10 +1080,81 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p>The three healthy stars returned more than they cost. The three worst deals lost $176M-$228M of value each, mostly through injury and decline. That is why long guarantees are a risk for any club, and a larger risk for a club near the floor that can absorb fewer mistakes.</p>
 <h4 id="injured-and-retained-money">Injured and retained money</h4>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/17_injured_and_dead_money.sql" rel="noopener" target="_blank"><code>sql/analysis/17_injured_and_dead_money.sql</code></a> uses Spotrac's payroll components. From 2021 to 2025, 24%-31% of league luxury-tax payroll went to injured players or retained salary for players no longer on the roster. In 2023, that share was 73.7% for the Angels and 41.9% for the Cardinals. The 2026 figure (19.7%) is lower partly because Spotrac's end-of-season snapshot lists less retained salary.</p>
+<h4 id="what-a-five-year-limit-would-have-changed">What a five-year limit would have changed</h4>
+<p>MLB's cap proposal would limit a free agent who changes teams to five contract years, and a player re-signing with his own club to six (<a href="https://apnews.com/article/mlb-lockout-proposals-ba6e73f6dfbf485817639e446f088991" rel="noopener" target="_blank">AP</a>, <a href="https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/" rel="noopener" target="_blank">CBS Sports</a>). Other leagues already limit length. NBA contracts run at most five years with a player's own team and four elsewhere (<a href="https://cms.nba.com/wp-content/uploads/sites/4/2024/11/2024-25-CBA-101.pdf" rel="noopener" target="_blank">NBA CBA 101</a>). The NHL's new agreement cut its limits from eight and seven years to seven and six starting in 2026-27 (<a href="https://www.nhl.com/news/nhl-new-collective-bargaining-agreement-details" rel="noopener" target="_blank">NHL.com</a>).</p>
+<p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/22_contract_length_limit.sql" rel="noopener" target="_blank"><code>sql/analysis/22_contract_length_limit.sql</code></a> splits each long contract in the study into years 1-5 and years 6 and later (seasons through 2026, paid at headline AAV):</p>
+<figure id="figure-6"><figcaption><span class="label">Figure 6</span> Pay and Baseball-Reference WAR after year five of each long contract, through 2026</figcaption><img alt="Pay and Baseball-Reference WAR after year five of each long contract, through 2026" loading="lazy" src="img/contract_length_limit.svg" width="960"/><p class="source">Source: Baseball-Reference (bWAR); contract terms from AP, ESPN and MLB.com (data/reference/notable_contracts.csv). Pay is headline AAV, with 2020 prorated. Orange: pay after year five that returned no value. Blue: pay after year five that did.</p></figure>
+<div class="table-block"><p class="table-caption"><span class="label">Table 15</span> Contract value before and after year five</p><div aria-label="Table 15" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th class="num">Contract years</th>
+<th class="num">bWAR, years 1-5</th>
+<th class="num">Pay, years 1-5</th>
+<th class="num">Seasons after year 5</th>
+<th class="num">bWAR after year 5</th>
+<th class="num">Pay after year 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Albert Pujols (LAA)</td>
+<td class="num">10</td>
+<td class="num">14.9</td>
+<td class="num">$120.0M</td>
+<td class="num">5</td>
+<td class="num">-2.3</td>
+<td class="num">$104.9M</td>
+</tr>
+<tr>
+<td>Anthony Rendon (LAA)</td>
+<td class="num">7</td>
+<td class="num">3.9</td>
+<td class="num">$153.0M</td>
+<td class="num">2</td>
+<td class="num">0.0</td>
+<td class="num">$70.0M</td>
+</tr>
+<tr>
+<td>Stephen Strasburg (WSH)</td>
+<td class="num">7</td>
+<td class="num">-0.5</td>
+<td class="num">$153.0M</td>
+<td class="num">2</td>
+<td class="num">0.0</td>
+<td class="num">$70.0M</td>
+</tr>
+<tr>
+<td>Chris Davis (BAL)</td>
+<td class="num">7</td>
+<td class="num">-2.8</td>
+<td class="num">$100.5M</td>
+<td class="num">2</td>
+<td class="num">0.0</td>
+<td class="num">$46.0M</td>
+</tr>
+<tr>
+<td>Mookie Betts (LAD)</td>
+<td class="num">12</td>
+<td class="num">28.9</td>
+<td class="num">$152.1M</td>
+<td class="num">1</td>
+<td class="num">3.8</td>
+<td class="num">$30.4M</td>
+</tr>
+</tbody>
+</table></div></div>
+<ul>
+<li><strong>The limit removes the tail.</strong> The four failed deals paid $290.9M after year five for -2.3 bWAR combined. Pujols is the clearest case: 14.9 bWAR in years 1-5, then -2.3 over the last five seasons. This fits the general aging pattern: a player past 30 loses about 0.5 WAR a year on average (<a href="https://library.fangraphs.com/principles/aging-curve/" rel="noopener" target="_blank">FanGraphs Sabermetrics Library</a>).</li>
+<li><strong>It does not remove injury risk.</strong> Rendon, Strasburg and Davis were already failing inside the first five years ($406.5M for 0.6 bWAR combined). A shorter term limits how long a bad deal lasts, not whether it goes bad.</li>
+<li><strong>It cuts both ways.</strong> Betts was still worth more than his pay in year six, and Ohtani and Freeman have produced 23+ bWAR each so far. A limit ends deals that work as well as deals that fail, and it takes long-term security from players. The union called the proposal part of "a litany of additional restrictions on player rights" (<a href="https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/" rel="noopener" target="_blank">CBS Sports</a>).</li>
+<li><strong>It interacts with the tax</strong> (inference, not modeled). Long terms and deferrals spread a contract's value and lower its luxury-tax AAV. Ohtani's deal counts about $46M a year, not $70M. Fewer years for the same money means a higher AAV, so the biggest payrolls would reach the tax thresholds sooner.</li>
+</ul>
+<p>These are eight hand-picked contracts, not a random sample, and the split assumes a player would have signed the shorter deal at the same AAV. In practice, a shorter deal would likely pay more per year.</p>
 <h3 id="11-cardinals-deep-dive">11. Cardinals deep dive</h3>
-<figure id="figure-6"><figcaption><span class="label">Figure 6</span> Cardinals opening-day payroll relative to the league average, 2006-2026</figcaption><img alt="Cardinals opening-day payroll relative to the league average, 2006-2026" loading="lazy" src="img/cardinals_payroll_index.svg" width="960"/><p class="source">Source: Cot's Baseball Contracts. 1.0x is the league-average opening-day payroll. Orange shading marks seasons below average; the open marker is 2020.</p></figure>
+<figure id="figure-7"><figcaption><span class="label">Figure 7</span> Cardinals opening-day payroll relative to the league average, 2006-2026</figcaption><img alt="Cardinals opening-day payroll relative to the league average, 2006-2026" loading="lazy" src="img/cardinals_payroll_index.svg" width="960"/><p class="source">Source: Cot's Baseball Contracts. 1.0x is the league-average opening-day payroll. Orange shading marks seasons below average; the open marker is 2020.</p></figure>
 <p>From 2006 to 2024, St. Louis's opening-day payroll was never below 0.97x the league average, and it won the 2006 and 2011 World Series in that stretch. It fell to 0.82x in 2025 and 0.57x in 2026, the lowest of the 21 seasons (<a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/20_cardinals_long_run.sql" rel="noopener" target="_blank"><code>sql/analysis/20_cardinals_long_run.sql</code></a>).</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 15</span> Cardinals deep dive</p><div aria-label="Table 15" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 16</span> Cardinals deep dive</p><div aria-label="Table 16" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Season</th>
@@ -1148,8 +1220,8 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p>St. Louis was comfortably above a floor-equivalent payroll every season from 2021 through 2024. The current gap comes from a $100.5M reduction over two seasons, not from a long-term low-payroll model.</p>
 <h3 id="12-policy-options-compared-2026-payroll">12. Policy options compared (2026 payroll)</h3>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/18_policy_scenarios.sql" rel="noopener" target="_blank"><code>sql/analysis/18_policy_scenarios.sql</code></a> applies each rule to every club's 2026 luxury-tax payroll and assumes full compliance with no other changes. These are static estimates, not predictions of how clubs would behave.</p>
-<figure id="figure-7"><figcaption><span class="label">Figure 7</span> Highest-to-lowest club payroll ratio under each policy option</figcaption><img alt="Highest-to-lowest club payroll ratio under each policy option" loading="lazy" src="img/policy_scenarios.svg" width="960"/><p class="source">Source: author's static scenarios on 2026 luxury-tax payroll (sql/analysis/18_policy_scenarios.sql). Assumes full compliance and no other changes.</p></figure>
-<div class="table-block"><p class="table-caption"><span class="label">Table 16</span> Policy options compared (2026 payroll)</p><div aria-label="Table 16" class="table-scroll" role="region" tabindex="0"><table>
+<figure id="figure-8"><figcaption><span class="label">Figure 8</span> Highest-to-lowest club payroll ratio under each policy option</figcaption><img alt="Highest-to-lowest club payroll ratio under each policy option" loading="lazy" src="img/policy_scenarios.svg" width="960"/><p class="source">Source: author's static scenarios on 2026 luxury-tax payroll (sql/analysis/18_policy_scenarios.sql). Assumes full compliance and no other changes.</p></figure>
+<div class="table-block"><p class="table-caption"><span class="label">Table 17</span> Policy options compared (2026 payroll)</p><div aria-label="Table 17" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Scenario</th>
@@ -1224,6 +1296,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <ul>
 <li><strong>A revenue-linked floor</strong>, such as 50% of each club's revenue, so the requirement fits each market.</li>
 <li><strong>Revenue sharing tied to spending.</strong> The 2012-2016 CBA required revenue-sharing recipients to keep a 40-man payroll at least 25% larger than the amount they received (<a href="https://legacy.baseballprospectus.com/compensation/cots/league-info/cba-history/" rel="noopener" target="_blank">Cot's CBA history</a>). Bringing that back is a precedent both sides have already agreed to once.</li>
+<li><strong>A limit on guaranteed years, as its own rule.</strong> MLB ties its five- and six-year limits to the cap, but a length limit does not need one. The NBA and the NHL both use one, and the NHL just shortened its own. It cuts the dead-money years shown by Pujols, Rendon, Strasburg and Davis, and it raises the luxury-tax AAV of the biggest deals. Players would want something back, such as the earlier free agency for players aged 30 and older that the union proposed and MLB has said it would accept as part of a cap.</li>
 <li><strong>Higher luxury-tax rates at the top</strong>, with the money directed to the floor. The 2026 tax bill alone would cover most of the floor gap.</li>
 </ul>
 <h2 id="the-lockout-and-minor-leaguers">The lockout and minor leaguers</h2>
