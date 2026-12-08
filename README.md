@@ -19,7 +19,7 @@ It answers five questions:
 
 The project is laid out like a production analytics workflow: raw data as received, typed staging, a conformed dimensional model, analysis marts, 37 automated data-quality checks, confidence intervals on every payroll-wins estimate, 15 mutation tests that prove those checks catch real defects, and a CI build that rebuilds everything from scratch and confirms the committed outputs match.
 
-![Payroll and winning, 2006-2026](docs/img/long_run_correlation.png)
+![World Series titles and postseason rate by opening-day payroll quartile, 2006-2026 excluding 2020](docs/img/quartile_outcomes.png)
 
 ## Context
 
@@ -145,9 +145,13 @@ The club lists match exactly, but the dollar totals differ by about 4%. A single
 | 2020 (60 games) | 30 | 0.152 (-0.220 to 0.486) | 0.260 | 1.6 |
 | 2021-2026 | 180 | 0.370 (0.237 to 0.490) | 0.414 | 2.8 |
 
+![Correlation between opening-day payroll and win percentage by season, with 95% confidence intervals](docs/img/long_run_correlation.png)
+
 The relationship has not grown or faded much in 20 years. The strongest single seasons were 2016 (r = 0.62) and 2022 (0.59). Eleven seasons are not significant on their own: 2008, 2010, 2012-2015, 2017, 2018, 2020, 2023 and 2026. WAR and wins are not the only lens: run differential and Pythagorean record, which strip out some one-run luck, give the same answer.
 
 Outcomes by opening-day payroll quartile, 2006-2026 excluding 2020 (`sql/analysis/21_long_run_quartiles.sql`):
+
+![World Series titles and postseason rate by opening-day payroll quartile, 2006-2026 excluding 2020](docs/img/quartile_outcomes.png)
 
 | Payroll quartile | Wins per 162 | Postseason rate | World Series titles |
 |---|---|---|---|
@@ -208,7 +212,7 @@ Below the top quartile, more payroll barely moves average wins. Lower payroll do
 
 ### 5. Parity improved as payroll inequality grew
 
-![Parity vs payroll spread](docs/img/balance_vs_payroll_spread.png)
+![On-field parity and the payroll gap, 2021-2026](docs/img/balance_vs_payroll_spread.png)
 
 | Season | Noll-Scully | Payroll Gini | Top/bottom ratio | Champion (payroll rank) |
 |---|---|---|---|---|
@@ -220,6 +224,8 @@ Below the top quartile, more payroll barely moves average wins. Lower payroll do
 | 2026 | 1.70 | 0.229 | 5.13 | MIL (19) |
 
 ### 6. What the floor means for each club (2026 CBT payroll basis)
+
+![2026 luxury-tax payroll by club against the proposed floor and cap](docs/img/floor_cap_by_club.png)
 
 | Club | 2026 payroll | 2026 wins | To floor | % raise | To 90% minimum |
 |---|---|---|---|---|---|
@@ -244,7 +250,7 @@ Wins versus payroll expectation compares each club's wins with what its payroll 
 
 ### 8. Spending is the most concentrated in 21 seasons
 
-![Top-5 payroll share](docs/img/spending_concentration.png)
+![Share of league opening-day payroll spent by the five biggest payrolls, 2006-2026](docs/img/spending_concentration.png)
 
 `sql/analysis/16_spending_concentration.sql` measures how league opening-day payroll is shared out. In 2026, the five biggest payrolls spent 29.3% of the total, the highest of the 21 seasons, and the Herfindahl index reached 399 (an equal split is 333). The low point was 2018 (24.2%, HHI 363). The top-to-bottom ratio was higher in 2006 (12.98x) because the lowest payrolls were then much lower, but money at the top is now more concentrated than at any point since 2006.
 
@@ -324,7 +330,7 @@ The three healthy stars returned more than they cost. The three worst deals lost
 
 ### 11. Cardinals deep dive
 
-![Cardinals payroll index](docs/img/cardinals_payroll_index.png)
+![Cardinals opening-day payroll relative to the league average, 2006-2026](docs/img/cardinals_payroll_index.png)
 
 From 2006 to 2024, St. Louis's opening-day payroll was never below 0.97x the league average, and it won the 2006 and 2011 World Series in that stretch. It fell to 0.82x in 2025 and 0.57x in 2026, the lowest of the 21 seasons (`sql/analysis/20_cardinals_long_run.sql`).
 
@@ -344,6 +350,8 @@ St. Louis was comfortably above a floor-equivalent payroll every season from 202
 ### 12. Policy options compared (2026 payroll)
 
 `sql/analysis/18_policy_scenarios.sql` applies each rule to every club's 2026 luxury-tax payroll and assumes full compliance with no other changes. These are static estimates, not predictions of how clubs would behave.
+
+![Highest-to-lowest club payroll ratio under each policy option](docs/img/policy_scenarios.png)
 
 | Scenario | Clubs changed | Added pay | Removed pay | Top/bottom ratio | Payroll Gini |
 |---|---|---|---|---|---|
