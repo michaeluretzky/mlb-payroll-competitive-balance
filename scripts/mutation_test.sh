@@ -25,5 +25,7 @@ run_case "Overlapping code mapping (STL twice in 2026)" "INSERT INTO ref.team_co
 run_case "Payroll typo moves KC below the floor"    "UPDATE core.fct_team_season_payroll SET cbt_payroll_usd = 179000000 WHERE season = 2026 AND mlb_team_id = 118;" "X02"
 run_case "Tax status mislabeled (LAD 2026)"         "UPDATE core.fct_team_season_payroll SET cbt_status = 'Non-Tax' WHERE season = 2026 AND mlb_team_id = 119;" "V02"
 run_case "Second champion recorded (NYY 2026)"      "UPDATE core.fct_team_season_results SET won_world_series = true WHERE season = 2026 AND mlb_team_id = 147;" "R04"
+run_case "Deferred money above contract total (Ohtani)" "UPDATE ref.notable_contracts SET deferred_usd = 800000000 WHERE player = 'Shohei Ohtani';" "K01"
+run_case "Deferral paid before it starts (Betts)"   "UPDATE ref.notable_contracts SET deferred_paid_through = 2030 WHERE player = 'Mookie Betts';" "K02"
 echo "mutation tests: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

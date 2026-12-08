@@ -64,3 +64,23 @@ CREATE TABLE ref.mlb_reported_clubs (
     source_url             text NOT NULL,
     PRIMARY KEY (proposal_id, side, mlb_team_abbreviation)
 );
+
+-- Notable contracts used to show how deferred salary and long guarantees create risk.
+-- Curated from reporting (AP, ESPN, FanGraphs, MLB.com and others); every row carries its source URL.
+CREATE TABLE ref.notable_contracts (
+    player                text PRIMARY KEY,
+    club                  text NOT NULL,
+    first_season          int  NOT NULL,
+    contract_years        int  NOT NULL CHECK (contract_years > 0),
+    total_usd             numeric NOT NULL CHECK (total_usd > 0),
+    deferred_usd          numeric NOT NULL DEFAULT 0 CHECK (deferred_usd >= 0),
+    cbt_aav_usd           numeric,          -- reported luxury-tax (present-value) AAV; NULL if not reported
+    deferred_paid_from    int,
+    deferred_paid_through int,
+    category              text NOT NULL CHECK (category IN ('deferral', 'underperformed', 'both')),
+    games_played          int,              -- regular-season games (or starts for pitchers) over the contract, where reported
+    games_possible        int,
+    outcome_note          text NOT NULL,
+    source_url            text NOT NULL,
+    source_url_2          text
+);

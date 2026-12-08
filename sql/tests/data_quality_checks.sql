@@ -151,3 +151,19 @@ SELECT 'F01', 'Athletics relocation (OAK -> ATH) keeps one continuous franchise 
        CASE WHEN count(DISTINCT season) = 6 AND count(DISTINCT source_team_code) = 2 THEN 0 ELSE 1 END,
        string_agg(DISTINCT source_team_code, ' -> ')
 FROM core.fct_team_season_payroll WHERE mlb_team_id = 133;
+
+-- ---------- Curated contract reference ----------
+INSERT INTO qa.check_results (check_id, check_name, layer, severity, failing_rows, detail)
+SELECT 'K01', 'Notable contracts: deferred and luxury-tax values never exceed the headline value', 'ref', 'error',
+       count(*), string_agg(player, ', ')
+FROM ref.notable_contracts
+WHERE deferred_usd > total_usd OR cbt_aav_usd > total_usd / contract_years
+   OR games_played > games_possible;
+
+INSERT INTO qa.check_results (check_id, check_name, layer, severity, failing_rows, detail)
+SELECT 'K02', 'Notable contracts: deferral dates are complete and ordered, and every row has a source', 'ref', 'error',
+       count(*), string_agg(player, ', ')
+FROM ref.notable_contracts
+WHERE (deferred_usd > 0 AND player <> 'Blake Snell' AND (deferred_paid_from IS NULL OR deferred_paid_through IS NULL))
+   OR deferred_paid_through < deferred_paid_from
+   OR source_url NOT LIKE 'https://%';

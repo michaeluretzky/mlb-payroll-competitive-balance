@@ -57,3 +57,22 @@ Everything above, plus measures computed within each season:
 | excess_over_cap_usd | max(payroll − cap, 0). |
 | band_status | `Below floor`, `Inside band`, `Above cap`. |
 | pct_raise_needed | Floor gap as a percentage of current payroll. |
+
+## ref.notable_contracts (grain: contract)
+
+Curated examples of deferred salary and long contracts that did not work out. Source file: `data/reference/notable_contracts.csv`.
+
+| Column | Type | Description |
+|---|---|---|
+| player | text (PK) | Player name |
+| club | text | Club that signed the contract (abbreviation) |
+| first_season | int | First season covered |
+| contract_years | int | Length of the contract in seasons |
+| total_usd | numeric | Headline guaranteed value |
+| deferred_usd | numeric | Money paid after the season it was earned (0 if none) |
+| cbt_aav_usd | numeric | Reported luxury-tax (present-value) average annual value; NULL if not reported |
+| deferred_paid_from / deferred_paid_through | int | First and last year of deferred payments |
+| category | text | `deferral`, `underperformed` or `both` |
+| games_played / games_possible | int | Games (or starts, for pitchers) over the contract, where reported |
+| outcome_note | text | Short factual summary |
+| source_url, source_url_2 | text | Reporting used for the row |

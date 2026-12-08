@@ -7,6 +7,8 @@ C05,Mart has 180 rows (30 clubs x 6 seasons) and one row per franchise-season,ma
 C06,Cap/floor exposure view is unique per proposal x club (guards against join fan-out),mart,error,0,PASS,
 C07,Mart six-season totals tie back to the core facts (payroll dollars and wins),mart,error,0,PASS,
 F01,Athletics relocation (OAK -> ATH) keeps one continuous franchise across 6 seasons,core,error,0,PASS,ATH -> OAK
+K01,Notable contracts: deferred and luxury-tax values never exceed the headline value,ref,error,0,PASS,
+K02,"Notable contracts: deferral dates are complete and ordered, and every row has a source",ref,error,0,PASS,
 R01,League wins equal league losses every season,core,error,0,PASS,
 R02,League run differential nets to zero every season,core,error,0,PASS,
 R03,Run differential equals runs scored minus runs allowed,core,error,0,PASS,

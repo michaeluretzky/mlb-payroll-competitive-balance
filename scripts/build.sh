@@ -31,6 +31,7 @@ echo "==> load reference tables"
 \copy ref.cba_proposal        FROM 'data/reference/cba_proposals.csv'       WITH (FORMAT csv, HEADER)
 \copy ref.mlb_reported_impact FROM 'data/reference/mlb_reported_impact.csv' WITH (FORMAT csv, HEADER)
 \copy ref.mlb_reported_clubs  FROM 'data/reference/mlb_reported_floor_clubs.csv' WITH (FORMAT csv, HEADER)
+\copy ref.notable_contracts   FROM 'data/reference/notable_contracts.csv'   WITH (FORMAT csv, HEADER)
 SQL
 
 echo "==> staging, core model, marts"
