@@ -1,0 +1,5 @@
+measure,n,r,ci_low,ci_high
+Opening-day payroll index vs win %,390,0.353,0.263,0.437
+Year-end luxury-tax payroll index (AP) vs win %,390,0.424,0.338,0.502
+In-season shift (year-end index minus opening-day index) vs win %,390,0.069,-0.031,0.167
+Opening-day index vs year-end luxury-tax index (how much payroll moves in season),390,0.974,0.969,0.979

@@ -11,9 +11,11 @@
 ## core.dim_season
 | Column | Type | Description |
 |---|---|---|
-| season | int (PK) | Season year, 2021–2026. |
+| season | int (PK) | Season year, 2006–2026. |
 | cbt_threshold_usd | numeric | Competitive balance tax threshold for that season. |
-| scheduled_games | int | Regular-season games scheduled (162). |
+| scheduled_games | int | Regular-season games scheduled (162; 60 in 2020). |
+| is_short_season | bool | True for 2020 only. Pooled long-run results exclude these seasons. |
+| postseason_clubs | int | Postseason field size: 8 (2006–2011), 10 (2012–2019, 2021), 16 (2020), 12 (2022+). |
 
 ## core.fct_team_season_payroll (grain: franchise-season)
 | Column | Type | Description |
@@ -76,3 +78,35 @@ Curated examples of deferred salary and long contracts that did not work out. So
 | games_played / games_possible | int | Games (or starts, for pitchers) over the contract, where reported |
 | outcome_note | text | Short factual summary |
 | source_url, source_url_2 | text | Reporting used for the row |
+
+## core.fct_team_season_payroll_history (grain: franchise-season, 2006–2026)
+| Column | Type | Description |
+|---|---|---|
+| season, mlb_team_id | int (PK, FK) | Keys to the dimensions. |
+| opening_day_payroll_usd | numeric | Opening-day payroll per Cot's Baseball Contracts. 2020 is prorated. |
+| team_slug | text | Cot's page slug, mapped through the crosswalk. |
+| opening_day_rank | int | Cot's published opening-day rank (checked by H02/H04). |
+| year_end_40man_payroll_usd | numeric | Cot's year-end 40-man payroll. |
+| cbt_40man_payroll_usd, cbt_40man_rank | numeric, int | AP year-end luxury-tax payroll and rank as reported by Cot's, 2012+ (null before 2012). |
+| year_end_is_provisional | bool | True for 2026, where year-end values are rounded provisional figures. |
+| source_url | text | Cot's page the row came from. |
+
+## mart.team_season_long (grain: franchise-season, 2006–2026)
+| Column | Type | Description |
+|---|---|---|
+| od_payroll_index | numeric | Opening-day payroll / league average that season (1.00 = average). |
+| ye_payroll_index, cbt_payroll_index | numeric | Same index on year-end and AP luxury-tax payroll. |
+| od_payroll_rank, od_payroll_quartile | int | Rank and quartile within the season, recomputed from dollars. |
+| era | text | 2006–2011, 2012–2016, 2017–2019, 2020, 2021–2026. |
+| win_pct, pythag_win_pct, run_diff_per_game | numeric | Win percentage, Pythagorean expectation (exponent 1.83), run differential per game. |
+| made_postseason, won_world_series, postseason_exit | bool / text | Postseason outcomes. |
+| team, is_short_season, scheduled_games, wins, losses | | Carried from the dimensions and results fact. |
+
+## Reference and raw tables added for the extension
+| Table | Grain | Description |
+|---|---|---|
+| raw.cots_payroll | club-season | Cot's figures as published, one row per club page and season. |
+| raw.bref_player_seasons / stg.bref_player_seasons | player-season | Baseball-Reference bWAR, OPS+, ERA+, G, PA, GS, IP (staging converts IP thirds, e.g. 31.1 → 31.33). |
+| ref.forbes_team_revenue | club | Forbes 2025 revenue, operating income and franchise value (estimates). |
+| ref.dollars_per_war | season | FanGraphs free-agent market price per WAR. |
+| ref.ap_opening_day_sample | club | AP's 2026 opening-day payroll for four clubs, used by X06. |

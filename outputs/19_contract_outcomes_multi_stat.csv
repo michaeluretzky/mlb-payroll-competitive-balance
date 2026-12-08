@@ -1,0 +1,9 @@
+player,club,contract_span,seasons_counted,games_batting,pa,ops_plus_pa_weighted,starts,ip,era_plus_ip_weighted,bwar_total,bwar_per_season,salary_to_date_m,cost_per_bwar_m,market_value_of_bwar_m,surplus_vs_market_m,includes_2020
+Mookie Betts,LAD,2021-2032,6,805,3589,132,,,,32.7,5.45,182.5,5.6,347.3,164.8,f
+Freddie Freeman,LAD,2022-2027,5,767,3360,144,,,,23.7,4.74,135.0,5.7,251.7,116.7,f
+Shohei Ohtani,LAD,2024-2033,3,452,2076,171,28,132.7,204,23.1,7.70,210.0,9.1,245.3,35.3,f
+Blake Snell,LAD,2025-2029,2,,,,20,104.0,196,3.1,1.55,72.8,23.5,32.9,-39.9,f
+Albert Pujols,LAA,2012-2021,10,1266,5257,108,,,,12.6,1.26,224.9,17.8,133.8,-91.1,t
+Chris Davis,BAL,2016-2022,7,534,2118,80,,,,-2.8,-0.40,146.5,,-29.7,-176.3,t
+Anthony Rendon,LAA,2020-2026,7,257,1095,100,,,,3.9,0.56,223.0,57.2,41.4,-181.5,t
+Stephen Strasburg,WSH,2020-2026,7,,,,8,31.3,74,-0.5,-0.07,223.0,,-5.3,-228.3,t

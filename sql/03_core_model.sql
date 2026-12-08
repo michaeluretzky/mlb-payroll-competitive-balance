@@ -14,10 +14,14 @@ ORDER BY mlb_team_id, season DESC;
 ALTER TABLE core.dim_franchise ADD PRIMARY KEY (mlb_team_id);
 
 -- Season dimension.
+-- 2020 was a 60-game season with prorated salaries and prorated luxury tax, so it is flagged.
 CREATE TABLE core.dim_season AS
 SELECT t.season,
        t.cbt_threshold_usd,
-       162 AS scheduled_games
+       CASE WHEN t.season = 2020 THEN 60 ELSE 162 END AS scheduled_games,
+       (t.season = 2020)                              AS is_short_season,
+       CASE WHEN t.season <= 2011 THEN 8 WHEN t.season <= 2019 THEN 10
+            WHEN t.season = 2020 THEN 16 WHEN t.season = 2021 THEN 10 ELSE 12 END AS postseason_clubs
 FROM ref.cbt_threshold t;
 ALTER TABLE core.dim_season ADD PRIMARY KEY (season);
 
@@ -75,3 +79,30 @@ ALTER TABLE core.fct_team_season_results
   ADD FOREIGN KEY (season)      REFERENCES core.dim_season,
   ADD FOREIGN KEY (mlb_team_id) REFERENCES core.dim_franchise,
   ADD CHECK (wins >= 0 AND losses >= 0);
+
+-- Long-run payroll fact (Cot's Baseball Contracts), 2006-2026. Three bases per club-season:
+--   opening_day_payroll_usd : set before games are played (no reverse causality from in-season moves)
+--   year_end_40man_payroll  : AP year-end actual payroll
+--   cbt_40man_payroll_usd   : AP year-end luxury-tax payroll (MLB's official basis), 2012 onward
+CREATE TABLE core.fct_team_season_payroll_history AS
+SELECT c.season,
+       x.mlb_team_id,
+       c.team_slug,
+       c.opening_day_payroll_usd,
+       c.opening_day_rank,
+       c.year_end_40man_payroll_usd,
+       c.cbt_40man_payroll_usd,
+       c.cbt_40man_rank,
+       c.year_end_is_provisional,
+       c.source_url
+FROM stg.cots_payroll c
+JOIN ref.team_code_crosswalk x
+  ON x.source_system    = 'cots'
+ AND x.source_team_code = c.team_slug
+ AND c.season BETWEEN x.valid_from_season AND x.valid_to_season
+WHERE c.season >= 2006;
+ALTER TABLE core.fct_team_season_payroll_history
+  ADD PRIMARY KEY (season, mlb_team_id),
+  ADD FOREIGN KEY (season)      REFERENCES core.dim_season,
+  ADD FOREIGN KEY (mlb_team_id) REFERENCES core.dim_franchise,
+  ADD CHECK (opening_day_payroll_usd > 0);

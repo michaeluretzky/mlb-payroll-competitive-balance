@@ -94,3 +94,37 @@ SELECT season, game_pk, game_type, series_description,
        COALESCE((side.value->>'isWinner')::boolean, false) AS is_winner
 FROM games
 CROSS JOIN LATERAL jsonb_each(g->'teams') side;
+
+-- Cot's club payroll history: one row per club-season, typed.
+-- The 2026 year-end figures on Cot's are rounded in-progress estimates (whole millions), so they are flagged.
+CREATE VIEW stg.cots_payroll AS
+SELECT team_slug,
+       season::int                                       AS season,
+       NULLIF(opening_day_payroll, '')::numeric          AS opening_day_payroll_usd,
+       NULLIF(opening_day_rank, '')::int                 AS opening_day_rank,
+       NULLIF(year_end_40man_payroll, '')::numeric       AS year_end_40man_payroll_usd,
+       NULLIF(cbt_40man_payroll, '')::numeric            AS cbt_40man_payroll_usd,
+       NULLIF(cbt_40man_rank, '')::int                   AS cbt_40man_rank,
+       (season::int = 2026)                              AS year_end_is_provisional,
+       source_url
+FROM raw.cots_payroll;
+
+-- Baseball-Reference player seasons, typed. Innings use baseball notation (85.2 = 85 and 2/3).
+CREATE VIEW stg.bref_player_seasons AS
+SELECT player,
+       season::int                                       AS season,
+       stat_group,
+       team,
+       NULLIF(bwar, '')::numeric                         AS bwar,
+       NULLIF(games, '')::int                            AS games,
+       NULLIF(games_started, '')::int                    AS games_started,
+       NULLIF(pa, '')::int                               AS pa,
+       CASE WHEN NULLIF(ip, '') IS NULL THEN NULL
+            ELSE trunc(ip::numeric) + (ip::numeric - trunc(ip::numeric)) * 10 / 3 END AS ip,
+       NULLIF(ops, '')::numeric                          AS ops,
+       NULLIF(ops_plus, '')::int                         AS ops_plus,
+       NULLIF(era, '')::numeric                          AS era,
+       NULLIF(era_plus, '')::int                         AS era_plus,
+       NULLIF(whip, '')::numeric                         AS whip,
+       source_url
+FROM raw.bref_player_seasons;

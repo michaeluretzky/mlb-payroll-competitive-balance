@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this study, please cite it as below."
+title: "MLB Payroll, Competitive Balance, and the Proposed 2028 Salary Floor"
+type: software
+authors:
+  - family-names: Uretzky
+    given-names: Michael
+version: 1.0.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/michaeluretzky/mlb-payroll-competitive-balance"
+url: "https://michaeluretzky.github.io/mlb-payroll-competitive-balance/"
+keywords: [MLB, baseball, payroll, salary cap, competitive balance, PostgreSQL, SQL]

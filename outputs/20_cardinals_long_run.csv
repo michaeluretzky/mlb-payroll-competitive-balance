@@ -1,0 +1,22 @@
+season,is_short_season,opening_day_payroll_m,od_payroll_rank,payroll_index,wins,losses,postseason_exit,lowest_index_rank_in_21_seasons
+2006,f,88.9,11,1.15,83,78,World Series,17
+2007,f,90.3,11,1.09,78,84,Missed,10
+2008,f,99.6,11,1.11,86,76,Missed,13
+2009,f,88.5,13,1.00,91,71,Division Series,5
+2010,f,94.2,12,1.01,86,76,Missed,6
+2011,f,109.0,11,1.14,90,72,World Series,16
+2012,f,111.9,8,1.11,88,74,LCS,14
+2013,f,116.8,12,1.10,97,65,World Series,11
+2014,f,111.3,14,0.97,90,72,LCS,3
+2015,f,122.1,12,0.97,100,62,Division Series,4
+2016,f,145.6,10,1.12,86,76,Missed,15
+2017,f,148.2,14,1.08,83,79,Missed,9
+2018,f,159.7,10,1.18,88,74,Missed,18
+2019,f,162.6,7,1.22,91,71,LCS,19
+2020,t,69.5,8,1.22,30,28,Wild Card Series,20
+2021,f,163.5,10,1.28,90,72,Wild Card Series,21
+2022,f,155.0,13,1.06,93,69,Wild Card Series,7
+2023,f,176.6,15,1.11,71,91,Missed,12
+2024,f,175.2,11,1.07,83,79,Missed,8
+2025,f,138.0,19,0.82,78,84,Missed,2
+2026,f,99.3,24,0.57,77,85,Missed,1

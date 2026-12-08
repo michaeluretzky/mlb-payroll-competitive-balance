@@ -1,0 +1,8 @@
+scenario,league_payroll_b,added_spending_m,removed_spending_m,clubs_changed,top_to_bottom_ratio,payroll_gini,luxury_tax_collected_m
+A. Status quo 2026,6.281,0.0,0.0,0,5.13,0.229,489.7
+B. MLB proposal (floor $180.2M + cap $258.2M),6.435,661.8,507.8,20,1.43,0.085,0.0
+"C. Floor only ($180.2M), no cap",6.943,661.8,0.0,12,2.40,0.142,489.7
+"D. Floor = 50% of club revenue, no cap",6.733,452.0,0.0,16,3.62,0.184,489.7
+E. 2026 luxury-tax money vs total floor gap (MLB reported $636M),,661.8,,12,,,489.7
+F. Luxury-tax rates doubled (static),6.281,0.0,0.0,0,5.13,0.229,979.3
+"G. Players' union floor ($150M), no cap",6.584,303.3,0.0,11,2.89,0.182,489.7

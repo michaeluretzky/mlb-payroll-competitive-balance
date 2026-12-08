@@ -1,41 +1,62 @@
 # MLB Payroll, Competitive Balance, and the Proposed 2028 Salary Floor
 
-A PostgreSQL case study built around the 2026 MLB lockout. The St. Louis Cardinals are my favorite team, and they are one of the 12 clubs MLB says would fall below the proposed floor. That is why they are the case example throughout. The study uses real public payroll and standings data for 2021–2026 (180 club-seasons) to answer four questions:
+**Read the report:** [michaeluretzky.github.io/mlb-payroll-competitive-balance](https://michaeluretzky.github.io/mlb-payroll-competitive-balance/)
 
-1. How much does payroll actually buy in wins and postseason access, and how sure can we be?
-2. What would MLB's proposed 2028 cap ($258.2M) and floor ($180.2M) mean for each club?
+A PostgreSQL case study built around the 2026 MLB lockout. The St. Louis Cardinals are my favorite team, and they are one of the 12 clubs MLB says would fall below the proposed floor. That is why they are the case example throughout.
+
+The study uses two layers of real public data:
+
+- A 21-season view, 2006-2026: opening-day payroll and results for 630 club-seasons.
+- A detailed view, 2021-2026: luxury-tax (CBT) payroll, tax status and results for 180 club-seasons.
+
+It answers five questions:
+
+1. How much does payroll buy in wins and postseason access, how sure can we be, and has that changed over 20 years?
+2. What would MLB's proposed 2028 cap ($258.2M) and floor ($180.2M) mean for each club, and how do they compare with other options?
 3. How do deferred salary and long guarantees change what a payroll number means?
-4. What should a club below the floor, such as the Cardinals, do about it?
+4. What does the lockout mean for players, especially minor leaguers?
+5. What should a club below the floor, such as the Cardinals, do about it?
 
-The project is laid out like a production analytics workflow: raw data as received, typed staging, a conformed dimensional model, analysis marts, 24 automated data-quality checks, confidence intervals and significance tests on every payroll-wins estimate, mutation tests that prove those checks catch real defects, and a CI build that rebuilds everything from scratch.
+The project is laid out like a production analytics workflow: raw data as received, typed staging, a conformed dimensional model, analysis marts, 37 automated data-quality checks, confidence intervals on every payroll-wins estimate, 15 mutation tests that prove those checks catch real defects, and a CI build that rebuilds everything from scratch and confirms the committed outputs match.
 
-![2026 payroll vs wins](docs/img/payroll_vs_wins_2026.png)
+![Payroll and winning, 2006-2026](docs/img/long_run_correlation.png)
 
 ## Context
 
 MLB locked out its players at 12:01 a.m. ET on December 2, 2026, after the collective bargaining agreement expired ([MLB.com](https://www.mlb.com/news/mlb-lockout-begins-december-2-2026)). The league's latest proposal would start a hard cap of $258.2M and a floor of $180.2M in 2028, measured on luxury-tax (CBT) payroll using average annual values ([AP](https://apnews.com/article/cedff9da96b0ed9ad3a340e3a012d700)). A club could fall as low as 90% of the floor ($162.18M) in 2028, but must spend the full floor amount across a three-season window ([AP](https://apnews.com/article/cedff9da96b0ed9ad3a340e3a012d700)). MLB says that, based on 2026 end-of-season payrolls, 12 clubs, including the Cardinals, would need to add a combined $636M to reach the floor, and 8 clubs would need to cut a combined $528M to get under the cap ([MLB.com](https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target)).
 
+> **2020 was not a normal season.** Clubs played 60 games, salaries and the luxury tax were prorated, and 16 clubs made the postseason ([Cot's CBA history](https://legacy.baseballprospectus.com/compensation/cots/league-info/cba-history/)). In 2020, payroll and winning had almost no measurable link (r = 0.15, 95% CI -0.22 to 0.49). Every pooled 2006-2026 result below excludes 2020 unless it says otherwise. Including it changes the pooled correlation only from 0.363 to 0.350.
+
 ## Executive summary
 
-- Payroll matters, but less than the debate suggests. Across 2021–2026, relative payroll explains about 20% of the variation in win percentage (r = 0.44, 95% CI 0.32–0.55). In 2026 alone, payroll explained 9% of the variation in wins (r = 0.30), and that single-season result is not statistically significant. Neither is 2023.
-- The payroll advantage sits at the very top. Top-quartile payrolls averaged 89.5 wins and made the postseason 69% of the time. The third and fourth quartiles were almost identical: 76.4 and 76.5 wins.
-- On-field parity improved while payroll spread widened. The Noll-Scully ratio (spread of win percentage, where lower means more parity) fell from 2.24 in 2021 to 1.70 in 2026. Over the same period, the gap between the highest and lowest payroll grew from 4.6x to 5.1x. In 2026, the Brewers won the World Series with the 19th-highest payroll.
-- The floor would hit the league's most efficient operators. Milwaukee, Tampa Bay, and Cleveland won between 67.5 and 96.5 more games over six seasons than their payroll predicted. All three sit below the floor, and Cleveland would need to nearly double its payroll (+98%).
-- The Cardinals' gap was built quickly. St. Louis cut payroll from $207.7M (14th) in 2024 to $107.2M (28th) in 2026. It now faces the third-largest gap in baseball: +$73.0M (+68%) to reach the floor, or +$55.0M to reach the 2028 single-season minimum.
-- Headline contract values overstate what counts. Luxury-tax payroll counts deferred money at present value, so Shohei Ohtani's $700M deal counts about $46M a year, not $70M. Long guarantees also carry injury and decline risk: the Angels paid Anthony Rendon $245M for 257 of 1,032 possible games.
-- The band would compress payroll sharply. Under full compliance, the top-to-bottom payroll ratio would fall from 5.13x to 1.43x and the payroll Gini coefficient from 0.229 to 0.085.
+- Payroll matters, but less than the debate suggests. Over 20 full seasons (2006-2026 excluding 2020, 600 club-seasons), opening-day payroll explains about 13% of the variation in win percentage (r = 0.36, 95% CI 0.29-0.43). A 25% higher payroll than the league average goes with about 2.7 more wins per 162 games. The link holds on run differential (r = 0.38) and Pythagorean record (r = 0.38), not just wins.
+- The relationship is stable and noisy. Every full-season era from 2006 to 2026 shows r between 0.32 and 0.42, but 11 of the 21 single seasons, including 2023 and 2026, are not statistically significant on their own.
+- Payroll is mostly set before results, so the link is not just winners adding salary. Opening-day and year-end payroll correlate at 0.97. In-season payroll changes have no significant link to winning (r = 0.07, 95% CI -0.03 to 0.17).
+- The advantage sits at the very top. Since 2006, the top payroll quartile won 10 of 20 World Series and made the postseason 51% of the time. The bottom quartile won none, and the third and fourth quartiles averaged nearly the same wins (77.7 and 77.1 per 162).
+- Spending is the most concentrated it has been in 21 seasons. In 2026, the five biggest payrolls spent 29.3% of league opening-day payroll, up from 24.2% in 2018. On-field parity still improved from 2021 to 2026, and Milwaukee won the 2026 World Series with the 19th-highest payroll.
+- Low payrolls are not explained by low revenue alone. In 2025, MLB clubs spent 49.1% of Forbes-estimated revenue on luxury-tax payroll. Miami (27.2%), Pittsburgh (32.9%), Tampa Bay (35.7%), the Athletics (36.9%) and Cleveland (38.0%) spent the lowest shares, and Forbes estimates each had positive operating income.
+- The Cardinals' gap is new. St. Louis spent at or above the league average on opening day every season from 2006 to 2024, then fell to 0.57x in 2026, its lowest in 21 seasons. It now needs +$73.0M (+68%) to reach the floor.
+- A floor does most of the work without a cap. A floor alone would cut the top-to-bottom payroll ratio from 5.13x to 2.40x and add $662M of player pay. MLB's cap-and-floor would cut it to 1.43x, but also remove $508M from the top clubs. The 2026 luxury tax ($490M) would cover about 74% of the floor gap.
+- A cap has real costs. The NHL lost its entire 2004-05 season over one and locked out again in 2012-13, and its players gave up pay through escrow. MLB's last cap proposal, in 1994, cost the World Series.
+- Headline contract values overstate what counts, and long deals are risky. Ohtani's $700M deal counts about $46M a year toward the tax, not $70M. On Baseball-Reference WAR, the Rendon, Strasburg and Chris Davis deals each returned $176M-$228M less than their cost at market rates.
 
 ## Data sources
 
-| Source | What it provides | Grain | Retrieved |
-|---|---|---|---|
-| [Spotrac MLB Tax Tracker](https://www.spotrac.com/mlb/tax/_/year/2026) (2021–2026 pages) | CBT payroll, tax status, estimated tax bill, payroll components, CBT threshold | Club-season | 2026-12-05 |
-| [MLB Stats API](https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason) – standings | Wins, losses, runs, division rank, division title | Club-season | 2026-12-05 |
-| MLB Stats API – postseason schedule | Every postseason game and winner (used to find round reached and the champion) | Game | 2026-12-05 |
-| Contract reporting from [AP](https://apnews.com/article/ohtani-dodgers-deferred-27aa3212bac2c454d4ef814d7fea0291), [ESPN](https://www.espn.co.uk/mlb/story/_/id/42815541/mlb-offseason-2024-25-free-agency-los-angeles-dodgers-deferrals-1-billion-snell-ohtani), [FanGraphs](https://blogs.fangraphs.com/the-value-of-deferred-money-in-the-chris-davis-deal/) and others (one source URL per row) | Deferred amounts, payout windows, luxury-tax values and outcomes for 11 notable contracts | Contract | 2026-12-08 |
-| [MLB.com proposal coverage](https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target) and [fact sheet](https://www.mlb.com/level-the-playing-field/fact-sheets/transition-proposal) | Cap, floor, affected club lists, MLB's reported dollar totals | Proposal | 2026-12-05 |
+| Source | What it provides | Grain | Seasons | Retrieved |
+|---|---|---|---|---|
+| [Cot's Baseball Contracts](https://legacy.baseballprospectus.com/compensation/cots/) (Baseball Prospectus), one page per club | Opening-day payroll and rank, year-end 40-man payroll, AP luxury-tax payroll (2012+) | Club-season | 2006-2026 | 2026-12-08 |
+| [Spotrac MLB Tax Tracker](https://www.spotrac.com/mlb/tax/_/year/2026) | CBT payroll, tax status, estimated tax bill, payroll components, threshold | Club-season | 2021-2026 | 2026-12-05 |
+| [MLB Stats API](https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason) standings and postseason schedule | Wins, losses, runs, division titles, every postseason game | Club-season, game | 2006-2026 | 2026-12-08 |
+| [Baseball-Reference](https://www.baseball-reference.com/) player pages | bWAR, OPS+, ERA+, games, plate appearances, starts, innings | Player-season | Contract years | 2026-12-08 |
+| [FanGraphs](https://blogs.fangraphs.com/what-are-teams-paying-for-a-win-in-free-agency-2026-edition/) | Free-agent market price per WAR, by season | Season | 2016-2026 | 2026-12-08 |
+| [Forbes](https://www.forbes.com/lists/mlb-valuations/) team valuations | Revenue and operating income (estimates) | Club | 2025 | 2026-12-08 |
+| [AP](https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce) opening-day payroll reporting | Independent check on Cot's opening-day figures | Club | 2026 sample | 2026-12-08 |
+| Contract reporting from [AP](https://apnews.com/article/ohtani-dodgers-deferred-27aa3212bac2c454d4ef814d7fea0291), [ESPN](https://www.espn.co.uk/mlb/story/_/id/42815541/mlb-offseason-2024-25-free-agency-los-angeles-dodgers-deferrals-1-billion-snell-ohtani), [FanGraphs](https://blogs.fangraphs.com/the-value-of-deferred-money-in-the-chris-davis-deal/) and others (one source URL per row) | Deferred amounts, payout windows, luxury-tax values for 11 notable contracts | Contract | - | 2026-12-08 |
+| [MLB.com proposal coverage](https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target) and [fact sheet](https://www.mlb.com/level-the-playing-field/fact-sheets/transition-proposal) | Cap, floor, affected club lists, MLB's reported dollar totals | Proposal | 2028 | 2026-12-05 |
 
-Raw files are committed unchanged in `data/raw/`. Curated reference data, such as the team-code crosswalk, proposal terms and the notable-contracts table, is in `data/reference/`.
+Raw files are committed unchanged in `data/raw/`, and curated reference data is in `data/reference/`. `data/SHA256SUMS` fingerprints every input file, and the build stops if any file changes.
+
+Two sources were tested and rejected: Spotrac's 2011-2020 pages (the 2011 page parsed incorrectly and 2012-2018 returned no rows) and an earlier third-party payroll table. Cot's replaced both. See [docs/qa_log.md](docs/qa_log.md).
 
 ## Data model
 
@@ -45,12 +66,15 @@ erDiagram
     dim_franchise ||--o{ fct_team_season_results : "mlb_team_id"
     dim_season    ||--o{ fct_team_season_payroll : "season"
     dim_season    ||--o{ fct_team_season_results : "season"
+    dim_franchise ||--o{ fct_team_season_payroll_history : "mlb_team_id"
+    dim_season    ||--o{ fct_team_season_payroll_history : "season"
     team_code_crosswalk }o--|| dim_franchise : "maps source codes"
     cba_proposal  ||--o{ mlb_reported_impact : "proposal_id"
     cba_proposal  ||--o{ mlb_reported_clubs : "proposal_id"
 
     dim_franchise { int mlb_team_id PK  text current_abbreviation  text league_name  text division_name }
-    dim_season { int season PK  numeric cbt_threshold_usd  int scheduled_games }
+    dim_season { int season PK  numeric cbt_threshold_usd  int scheduled_games  bool is_short_season  int postseason_clubs }
+    fct_team_season_payroll_history { int season PK  int mlb_team_id PK  numeric opening_day_payroll_usd  numeric year_end_payroll_usd  numeric ap_cbt_payroll_usd }
     fct_team_season_payroll { int season PK  int mlb_team_id PK  numeric cbt_payroll_usd  numeric est_tax_bill_usd  text cbt_status }
     fct_team_season_results { int season PK  int mlb_team_id PK  int wins  int losses  int run_differential  bool made_postseason  bool won_world_series }
     cba_proposal { text proposal_id PK  int effective_season  numeric cap_usd  numeric floor_usd }
@@ -58,11 +82,11 @@ erDiagram
 
 | Schema | Purpose | Objects |
 |---|---|---|
-| `raw` | Source payloads exactly as received | `spotrac_cbt_lines` (one row per source line), `mlb_api_docs` (JSONB) |
-| `ref` | Curated reference data | team-code crosswalk, CBT thresholds, proposals, MLB-reported impacts, notable contracts |
-| `stg` | Parsed and typed, one view per source grain | `spotrac_cbt_payroll`, `mlb_standings`, `mlb_postseason_team_games` |
-| `core` | Conformed star schema with enforced PK/FK/CHECK constraints | 2 dimensions, 2 facts |
-| `mart` | Analysis-ready views | `team_season`, `cap_floor_exposure` |
+| `raw` | Source payloads exactly as received | `spotrac_cbt_lines` (one row per source line), `mlb_api_docs` (JSONB), `cots_payroll`, `bref_player_seasons` |
+| `ref` | Curated reference data | team-code crosswalk, CBT thresholds 2006-2026, proposals, MLB-reported impacts, notable contracts, Forbes revenue, FanGraphs $/WAR, AP opening-day sample |
+| `stg` | Parsed and typed, one view per source grain | `spotrac_cbt_payroll`, `cots_payroll`, `mlb_standings`, `mlb_postseason_team_games`, `bref_player_seasons` |
+| `core` | Conformed star schema with enforced PK/FK/CHECK constraints | 2 dimensions, 3 facts |
+| `mart` | Analysis-ready views | `team_season` (2021-2026), `team_season_long` (2006-2026), `cap_floor_exposure` |
 | `qa` | Test results | `check_results` |
 
 Design choices worth noting:
@@ -70,26 +94,31 @@ Design choices worth noting:
 - Franchises are keyed on MLB's stable team ID, not the abbreviation. Oakland (`OAK`, 2021–2024) and the Athletics (`ATH`, 2025–2026) stay one franchise through a crosswalk with effective dates.
 - The Spotrac parser looks up columns by header name, not by position. The 2026 page added a "Space" column, which would have silently shifted every positional field.
 - JSON is parsed in SQL with `jsonb_array_elements` and `jsonb_each`. Postseason games are deduplicated on `gamePk` because suspended games can appear twice in the schedule.
-- Win and payroll measures are computed within each season (payroll index, z-score, quartile, wins versus payroll expectation), so 2021 and 2026 dollars can be compared fairly.
+- Win and payroll measures are computed within each season (payroll index, z-score, quartile, wins versus payroll expectation), so 2006 and 2026 dollars can be compared fairly without an inflation adjustment.
+- `dim_season` stores each season's scheduled games and postseason field size, so 2020 (60 games, 16 clubs) and format changes are handled by data, not hard-coded exceptions.
 
 Full column definitions are in [docs/data_dictionary.md](docs/data_dictionary.md).
 
 ## Data quality
 
-`sql/tests/data_quality_checks.sql` runs 24 checks after every build. Any failed `error` check stops the build.
+`sql/tests/data_quality_checks.sql` runs 37 checks after every build. Any failed `error` check stops the build.
 
 | Group | Examples |
 |---|---|
-| Completeness and grain | 30 clubs per season; every source code maps to exactly one franchise; no rows lost between layers; no join fan-out in marts; mart totals tie back to core |
-| Validity | Payroll within a plausible band; tax status consistent with payroll versus threshold; tax bill only for clubs over the threshold |
-| Internal consistency | League wins = league losses; run differential nets to zero; exactly one champion; postseason field of 10 (2021) or 12 (2022+) |
-| Cross-source reconciliation | Spotrac W-L record matches the official MLB record for all 180 club-seasons; modeled floor and cap club lists match MLB's published lists exactly |
+| Completeness and grain | 30 clubs in every season 2006-2026; every source code maps to exactly one franchise; no rows lost between layers; no join fan-out; mart totals tie back to core |
+| Validity | Payroll within a plausible band; tax status consistent with payroll vs threshold; player stats within plausible ranges |
+| Internal consistency | League wins = league losses; run differential nets to zero; one champion per season; postseason field matches each season's format (8, 10, 16 in 2020, 12) |
+| Cross-source reconciliation | Spotrac W-L matches the official MLB record; Cot's published payroll ranks match ranks recomputed from its dollars; Spotrac matches AP's year-end luxury-tax payrolls; Cot's matches AP's opening-day figures; modeled floor and cap club lists match MLB's lists exactly |
 | Continuity | The Athletics' relocation keeps one continuous franchise |
-| Contract reference | Deferred and luxury-tax values never exceed the headline value; payout dates are complete and in order; every row has a source URL |
+| Contract reference | Deferred and luxury-tax values never exceed the headline value; payout dates are complete and in order; every row has a source; games match Baseball-Reference |
 
-Current result: 23 checks pass, and 1 warning is documented. Six club-seasons finished short of 162 games because of unplayed rainouts, which is not data loss.
+Current result: 34 checks pass and 3 warnings are documented in [docs/qa_log.md](docs/qa_log.md):
 
-`scripts/mutation_test.sh` injects nine known defects, such as a dropped row, a wrong win total, an overlapping code mapping, a payroll typo, or a deferral larger than its contract, and confirms the expected checks fail each time. All nine are caught.
+- R07: 42 club-seasons played a game more or less than scheduled (tiebreaker games and unplayed rainouts, not data loss).
+- H02: Cot's published opening-day ranks for Baltimore 2012 and Minnesota 2014 disagree with its own dollar figures. The dollars match USA Today, so the study uses the dollars.
+- X06: Cot's 2026 opening-day payroll for Cleveland is 15% above AP's figure. The Dodgers, Mets and Cardinals match AP within 1.1%.
+
+`scripts/mutation_test.sh` injects 15 known defects, such as a dropped row, a wrong win total, an overlapping code mapping, a payroll typo, a missing 2006 club, or a deferral larger than its contract, and confirms the expected checks fail each time. All 15 are caught.
 
 ### Reconciliation to MLB's numbers
 
@@ -98,11 +127,48 @@ Current result: 23 checks pass, and 1 warning is documented. Six club-seasons fi
 | Floor | 12 | 12 | $636.0M | $661.8M | +4.1% |
 | Cap | 8 | 8 | $528.0M | $507.8M | −3.8% |
 
-The club lists match exactly, but the dollar totals differ by about 4%. A single uniform adjustment of roughly $2.2–2.5M per club would close both gaps. That adjustment would also push Atlanta ($257.5M) over the cap, though, and MLB does not list Atlanta. So the differences are club-specific, likely from timing or AAV calculation differences between Spotrac's estimates and MLB's official CBT figures, not a systematic offset. All club-level numbers below use Spotrac's figures. Treat them as accurate to within a few million dollars per club. See [docs/qa_log.md](docs/qa_log.md).
+The club lists match exactly, but the dollar totals differ by about 4%. A single uniform adjustment of roughly $2.2–2.5M per club would close both gaps. That adjustment would also push Atlanta ($257.5M) over the cap, though, and MLB does not list Atlanta. So the differences are club-specific, likely from timing or AAV calculation differences between Spotrac's estimates and MLB's official CBT figures, not a systematic offset. All 2021-2026 club-level numbers below use Spotrac's figures. Analysis 14 compares Spotrac with AP's official year-end luxury-tax payrolls for 2021-2025: the median difference is 0.00%, the largest is 3.0%, and the rank correlation is at least 0.999 every season. Treat them as accurate to within a few million dollars per club. See [docs/qa_log.md](docs/qa_log.md).
 
 ## Findings
 
-### 1. Payroll buys wins, weakly and unevenly
+### 1. Twenty seasons of payroll and winning (2006-2026)
+
+`sql/analysis/12_long_run_payroll_vs_wins.sql` uses opening-day payroll relative to the league average in each season.
+
+| Sample | Club-seasons | r with win % (95% CI) | r with run differential | Wins per 162 from +25% payroll |
+|---|---|---|---|---|
+| 2006-2026 excluding 2020 | 600 | 0.363 (0.291 to 0.430) | 0.382 | 2.7 |
+| 2006-2026 including 2020 | 630 | 0.350 (0.280 to 0.417) | 0.375 | 2.7 |
+| 2006-2011 (8-team postseason) | 180 | 0.420 (0.291 to 0.533) | 0.439 | 2.7 |
+| 2012-2016 CBA | 150 | 0.326 (0.175 to 0.462) | 0.293 | 2.4 |
+| 2017-2019 | 90 | 0.323 (0.124 to 0.497) | 0.370 | 3.6 |
+| 2020 (60 games) | 30 | 0.152 (-0.220 to 0.486) | 0.260 | 1.6 |
+| 2021-2026 | 180 | 0.370 (0.237 to 0.490) | 0.414 | 2.8 |
+
+The relationship has not grown or faded much in 20 years. The strongest single seasons were 2016 (r = 0.62) and 2022 (0.59). Eleven seasons are not significant on their own: 2008, 2010, 2012-2015, 2017, 2018, 2020, 2023 and 2026. WAR and wins are not the only lens: run differential and Pythagorean record, which strip out some one-run luck, give the same answer.
+
+Outcomes by opening-day payroll quartile, 2006-2026 excluding 2020 (`sql/analysis/21_long_run_quartiles.sql`):
+
+| Payroll quartile | Wins per 162 | Postseason rate | World Series titles |
+|---|---|---|---|
+| 1 (top) | 86.9 | 50.6% | 10 of 20 |
+| 2 | 81.4 | 30.6% | 7 |
+| 3 | 77.7 | 25.0% | 3 |
+| 4 (bottom) | 77.1 | 23.6% | 0 |
+
+### 2. Is it payroll causing wins, or wins causing payroll?
+
+Contenders add salary at the trade deadline and sellers shed it, so a year-end payroll partly reflects results. `sql/analysis/13_opening_day_vs_year_end_payroll.sql` separates the two for 2012-2025 (excluding 2020, 390 club-seasons).
+
+| Measure | r with win % (95% CI) |
+|---|---|
+| Opening-day payroll index (set before games are played) | 0.353 (0.263 to 0.437) |
+| Year-end luxury-tax payroll index (AP) | 0.424 (0.338 to 0.502) |
+| In-season change (year-end minus opening day) | 0.069 (-0.031 to 0.167) |
+
+Opening-day and year-end payroll correlate at 0.974, so payroll is mostly set before results. In-season moves add a little, but that link is not significant. Most of the relationship runs from payroll set in advance to wins, not the reverse. This narrows, but does not remove, the causality question: richer clubs may also have better front offices and player development.
+
+### 3. The 2021-2026 detail: weak and uneven
 
 | Season | r (95% CI) | R² | Wins per $10M (95% CI) | Significant at 5%? |
 |---|---|---|---|---|
@@ -113,6 +179,8 @@ The club lists match exactly, but the dollar totals differ by about 4%. A single
 | 2025 | 0.54 (0.23 to 0.76) | 0.30 | 0.78 (0.32 to 1.25) | Yes |
 | 2026 | 0.30 (−0.07 to 0.59) | 0.09 | 0.38 (−0.09 to 0.84) | No |
 | Pooled (relative payroll, n = 180) | 0.44 (0.32 to 0.55) | 0.20 | 1.51 per +10% of league average (1.06 to 1.96) | Yes |
+
+These use luxury-tax payroll, which includes in-season moves, so they run a little higher than the opening-day results in finding 1.
 
 ### Statistical reliability
 
@@ -127,7 +195,7 @@ The club lists match exactly, but the dollar totals differ by about 4%. A single
 
 The pooled rows are not independent, since each club appears six times. The between-club and within-club models address that. Both stay positive and significant. The within-club model is the most useful for a single club's decision: when a club spends more than its own norm, it wins more, though by less than the cross-club comparison suggests. Single seasons of 30 clubs are too noisy to rely on alone.
 
-### 2. The edge is concentrated in the top quartile
+### 4. The edge is concentrated in the top quartile (2021-2026)
 
 | Payroll quartile | Avg payroll | Avg wins | Postseason rate | Titles | <70-win seasons |
 |---|---|---|---|---|---|
@@ -138,7 +206,7 @@ The pooled rows are not independent, since each club appears six times. The betw
 
 Below the top quartile, more payroll barely moves average wins. Lower payroll does sharply raise the risk of a very bad season.
 
-### 3. Parity improved as payroll inequality grew
+### 5. Parity improved as payroll inequality grew
 
 ![Parity vs payroll spread](docs/img/balance_vs_payroll_spread.png)
 
@@ -151,7 +219,7 @@ Below the top quartile, more payroll barely moves average wins. Lower payroll do
 | 2025 | 1.81 | 0.221 | 4.80 | LAD (1) |
 | 2026 | 1.70 | 0.229 | 5.13 | MIL (19) |
 
-### 4. What the floor means for each club (2026 CBT payroll basis)
+### 6. What the floor means for each club (2026 CBT payroll basis)
 
 | Club | 2026 payroll | 2026 wins | To floor | % raise | To 90% minimum |
 |---|---|---|---|---|---|
@@ -170,11 +238,33 @@ Below the top quartile, more payroll barely moves average wins. Lower payroll do
 
 \* Made the 2026 postseason. Four of the 12 floor clubs did. The full 30-club table, including cap cuts, is in `outputs/05_floor_cap_exposure_2026.csv`.
 
-### 5. Efficiency: who gets the most from each dollar (2021–2026)
+### 7. Efficiency: who gets the most from each dollar (2021–2026)
 
 Wins versus payroll expectation compares each club's wins with what its payroll predicts in that season's regression. Top three: Milwaukee +96.5, Tampa Bay +90.1, Cleveland +67.5. Bottom three: Colorado −109.5, Los Angeles Angels −77.4, Washington −66.8. St. Louis is 12th at +6.6, and its 2026 club won almost exactly what its payroll predicted (−0.1).
 
-### 6. Deferred salary and contract risk
+### 8. Spending is the most concentrated in 21 seasons
+
+![Top-5 payroll share](docs/img/spending_concentration.png)
+
+`sql/analysis/16_spending_concentration.sql` measures how league opening-day payroll is shared out. In 2026, the five biggest payrolls spent 29.3% of the total, the highest of the 21 seasons, and the Herfindahl index reached 399 (an equal split is 333). The low point was 2018 (24.2%, HHI 363). The top-to-bottom ratio was higher in 2006 (12.98x) because the lowest payrolls were then much lower, but money at the top is now more concentrated than at any point since 2006.
+
+### 9. Spending versus revenue (2025)
+
+`sql/analysis/15_payroll_vs_revenue_2025.sql` divides 2025 luxury-tax payroll by Forbes-estimated revenue. Forbes revenue is net of revenue sharing and stadium debt and excludes playoff revenue ([Forbes](https://www.forbes.com/sites/justinteitelbaum/2026/03/20/baseballs-most-valuable-teams-2026/)). These are estimates, not audited figures.
+
+| Club | 2025 payroll | Revenue | Payroll share | Operating income | Proposed floor as share of revenue |
+|---|---|---|---|---|---|
+| Miami | $86.9M | $320M | 27.2% | +$53M | 56.3% |
+| Pittsburgh | $108.6M | $330M | 32.9% | +$48M | 54.6% |
+| Tampa Bay | $103.4M | $290M | 35.7% | +$31M | 62.1% |
+| Athletics | $118.1M | $320M | 36.9% | +$45M | 56.3% |
+| Cleveland | $128.2M | $337M | 38.0% | +$53M | 53.5% |
+| **St. Louis** | | | **43.9%** (10th lowest) | | **51.5%** |
+| MLB overall | | | 49.1% | | |
+
+The league as a whole spent about half its revenue on payroll. The five lowest-spending clubs spent well under 40% and still reported operating profits. The floor would be heavier for some clubs than others: it equals 83.8% of Washington's revenue and 75.4% of the White Sox's, but 21.2% of the Dodgers'. A floor tied to each club's revenue would account for that.
+
+### 10. Deferred salary and contract risk
 
 `sql/analysis/11_deferred_and_long_contract_risk.sql` reads a sourced reference table of 11 notable contracts (`data/reference/notable_contracts.csv`).
 
@@ -204,11 +294,39 @@ Long guarantees are risky even without deferrals:
 - Albert Pujols left the Cardinals for a 10-year, $240M Angels deal, and the Angels released him in its final season while still owing the rest of his $30M salary ([AP](https://apnews.com/2721ecd3154d09e17f13ce11ba577b97)).
 - Chris Davis retired with more than a year left on his deal, and the Orioles pay deferred money to him through 2037 ([MLB.com](https://www.mlb.com/news/orioles-chris-davis-retires), [FanGraphs](https://blogs.fangraphs.com/the-value-of-deferred-money-in-the-chris-davis-deal/)).
 
-Two of these clubs show up in finding 5: the Angels (−77.4) and the Nationals (−66.8) are among the three clubs that won the fewest games relative to payroll from 2021 to 2026. Washington is also a floor club (+$57.0M). These are examples, not a random sample, so they show the risk exists rather than how often it happens.
+Two of these clubs show up in finding 7: the Angels (−77.4) and the Nationals (−66.8) are among the three clubs that won the fewest games relative to payroll from 2021 to 2026. Washington is also a floor club (+$57.0M). These are examples, not a random sample, so they show the risk exists rather than how often it happens.
 
 What this means for a floor club: inference from the proposal terms, not a published MLB rule. A deferral lowers the luxury-tax value of a contract, so it adds less toward the floor in the contract years. Payments made after a contract ends, such as Washington's Strasburg payments, use cash but do not appear in a luxury-tax payroll at all. A floor club gets the most floor credit per real dollar from shorter, non-deferred deals.
 
-### 7. Cardinals deep dive
+
+#### Contract outcomes beyond WAR
+
+`sql/analysis/19_contract_outcomes_multi_stat.sql` joins each deal to Baseball-Reference player seasons and prices the WAR at FanGraphs' free-agent market rate for that season ($10.62M per WAR in 2026). 2020 salary and value are prorated at 60/162.
+
+| Player | Seasons | Production | bWAR | Salary paid | Cost per bWAR | Value vs cost |
+|---|---|---|---|---|---|---|
+| Mookie Betts (LAD) | 6 | OPS+ 132 | 32.7 | $182.5M | $5.6M | +$164.8M |
+| Freddie Freeman (LAD) | 5 | OPS+ 144 | 23.7 | $135.0M | $5.7M | +$116.7M |
+| Shohei Ohtani (LAD) | 3 | OPS+ 171; 28 starts, ERA+ 204 | 23.1 | $210.0M* | $9.1M* | +$35.3M* |
+| Blake Snell (LAD) | 2 | 20 starts, ERA+ 196 | 3.1 | $72.8M | $23.5M | -$39.9M |
+| Albert Pujols (LAA) | 10 | OPS+ 108 | 12.6 | $224.9M | $17.8M | -$91.1M |
+| Chris Davis (BAL) | 7 | OPS+ 80 | -2.8 | $146.5M | n/a | -$176.3M |
+| Anthony Rendon (LAA) | 7 | 257 games, OPS+ 100 | 3.9 | $223.0M | $57.2M | -$181.5M |
+| Stephen Strasburg (WSH) | 7 | 8 starts, 31.3 IP, ERA+ 74 | -0.5 | $223.0M | n/a | -$228.3M |
+
+\* Ohtani is priced at his $70M headline average. He is paid about $2M a year in cash during the contract, and his luxury-tax value is about $46M a year, so on either basis his surplus is far larger. OPS+ and ERA+ are park- and league-adjusted, where 100 is average. "Value vs cost" is an estimate, not a profit figure.
+
+The three healthy stars returned more than they cost. The three worst deals lost $176M-$228M of value each, mostly through injury and decline. That is why long guarantees are a risk for any club, and a larger risk for a club near the floor that can absorb fewer mistakes.
+
+#### Injured and retained money
+
+`sql/analysis/17_injured_and_dead_money.sql` uses Spotrac's payroll components. From 2021 to 2025, 24%-31% of league luxury-tax payroll went to injured players or retained salary for players no longer on the roster. In 2023, that share was 73.7% for the Angels and 41.9% for the Cardinals. The 2026 figure (19.7%) is lower partly because Spotrac's end-of-season snapshot lists less retained salary.
+
+### 11. Cardinals deep dive
+
+![Cardinals payroll index](docs/img/cardinals_payroll_index.png)
+
+From 2006 to 2024, St. Louis's opening-day payroll was never below 0.97x the league average, and it won the 2006 and 2011 World Series in that stretch. It fell to 0.82x in 2025 and 0.57x in 2026, the lowest of the 21 seasons (`sql/analysis/20_cardinals_long_run.sql`).
 
 | Season | CBT payroll | Rank | vs floor-equivalent* | W-L | Result |
 |---|---|---|---|---|---|
@@ -223,49 +341,112 @@ What this means for a floor club: inference from the proposal terms, not a publi
 
 St. Louis was comfortably above a floor-equivalent payroll every season from 2021 through 2024. The current gap comes from a $100.5M reduction over two seasons, not from a long-term low-payroll model.
 
+### 12. Policy options compared (2026 payroll)
+
+`sql/analysis/18_policy_scenarios.sql` applies each rule to every club's 2026 luxury-tax payroll and assumes full compliance with no other changes. These are static estimates, not predictions of how clubs would behave.
+
+| Scenario | Clubs changed | Added pay | Removed pay | Top/bottom ratio | Payroll Gini |
+|---|---|---|---|---|---|
+| A. Status quo | 0 | - | - | 5.13x | 0.229 |
+| B. MLB proposal: floor $180.2M + cap $258.2M | 20 | +$661.8M | -$507.8M | 1.43x | 0.085 |
+| C. Floor only, $180.2M | 12 | +$661.8M | - | 2.40x | 0.142 |
+| D. Floor = 50% of each club's revenue | 16 | +$452.0M | - | 3.62x | 0.184 |
+| G. Players' counter: $150M floor, no cap | 11 | +$303.3M | - | 2.89x | 0.182 |
+
+For scale, clubs over the tax threshold owed an estimated $489.7M in luxury tax for 2026, about 74% of the $661.8M floor gap. Doubling tax rates would double that bill on a static basis ($979.3M), though in practice clubs would likely spend less to avoid it.
+
+Most of the drop in payroll inequality comes from the floor. A cap is what takes money out of player salaries.
+
+## Both sides of the cap debate
+
+**MLB's case.** The league frames the cap as a fix for payroll disparity and cost certainty. Outside Milwaukee's 2026 title, the previous eight champions had top-10 payrolls ([Sportico](https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/)). MLB spokesperson Glen Caplin said the proposal is about "fixing the payroll disparity" ([AP](https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce)). MLB proposes tying payroll to a 50/50 split of revenue, limiting free-agent deals to five years and 15% of the cap, and banning deferred pay ([Sportico](https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/), [AP](https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce)). This study supports part of that case: the top payroll quartile won half of the last 20 titles, and spending at the top is the most concentrated since at least 2006.
+
+**The players' case.** The MLBPA sees a cap as a limit on wages. Players have proposed a floor with penalties for clubs below $150M, a $300M luxury-tax threshold in 2027 and a $1.5M minimum salary ([Sportico](https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/)). Players' share of revenue has fallen to about 49%, from 52% in 2015 and 58% in 2004, according to figures cited by [Sportico](https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/). This study's 2025 estimate is similar: 49.1% of Forbes revenue. The study also supports the players' point that low payrolls are often a choice: the five lowest spenders reported operating profits while spending under 40% of revenue. MLBPA executive director Bruce Meyer said the sides are "very far apart" ([AP](https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce)).
+
+## How a cap could hurt the sport
+
+A cap is not free. Hockey and baseball's own history show four costs.
+
+- **Lost seasons.** The NHL locked out its players for about 10 months in 2004-05 over its push for a salary cap and became the first North American league to cancel an entire season, all 1,230 games and the Stanley Cup playoffs ([CBS News](https://www.cbsnews.com/news/hockey-season-in-deep-freeze/), [Seattle Times](https://www.seattletimes.com/sports/nhl-players-reach-deal/), [Sports Business Journal](https://www.sportsbusinessjournal.com/Journal/Issues/2018/04/30/Labor-and-Agents/Labor-relations/)). The cap did not end the fighting: the NHL locked out again for 119 days in 2012-13, and players' share of hockey revenue was cut from 57% to 50% ([Sports Business Journal](https://www.sportsbusinessjournal.com/Journal/Issues/2018/04/30/Labor-and-Agents/Labor-relations/)). Baseball has already paid this price once. MLB owners' last firm cap proposal, in 1994, led to a 7.5-month strike and the first canceled World Series in 90 years ([AP](https://apnews.com/article/mlb-salary-cap-96cc8ac5ee5328f3d5c904c55d7cc60f)), with 921 games lost across 1994 and 1995 ([EBSCO](https://www.ebsco.com/research-starters/sports-and-leisure/baseball-strike-forces-cancellation-world-series/)).
+- **Pay held back through escrow.** A cap tied to a fixed revenue split means players' pay moves with league revenue. NHL players have part of each paycheck held in escrow to keep the 50-50 split. In 2018-19, players lost 9.65% of their salaries that way ([ABC7/ESPN](https://abc7news.com/post/olympics-flat-salary-cap-changes-to-free-agency-biggest-takeaways-of-the-nhls-new-cba/6312021/)). When the pandemic stopped play in 2019-20, players ran up an escrow debt of about $1.5 billion, and the cap stayed flat at $81.5M from 2019 to 2022 while they paid it back ([NHL.com](https://www.nhl.com/news/nhl-salary-cap-will-rise-to-88-million-in-2024-25)). MLB's proposal also uses a 50/50 revenue split. Under that kind of system, a 2020-style shock would be charged to future salaries.
+- **Clubs work around it.** NHL clubs used long-term injured reserve to exceed the cap during the season, because the cap did not apply in the playoffs. Tampa Bay won the 2021 Stanley Cup about $18M over the cap after Nikita Kucherov missed the regular season and returned for Game 1 of the playoffs ([The Canadian Press](https://www.thecanadianpressnews.ca/sports/nhlers-discuss-long-term-injured-reserve-rules-obviously-a-loophole-in-the-system/article_3a651534-3219-569e-a30f-51d99f330a6c.html)). By 2023-24, 69% of NHL teams used the rule to go over the cap ([AP](https://apnews.com/article/nhl-playoffs-injured-reserve-2b1fcc789ed72d496e10b67446eace76)). The league only closed the gap in its 2025 agreement by adding a playoff cap ([ESPN](https://www.espn.com/nhl/story/_/id/45732725/nhl-nhlpa-cba-new-rules-salary-cap-trades-ebugs-84-games)). MLB's push to ban deferrals is the same problem in advance: under a cap, any rule that lowers a contract's counted value becomes a workaround.
+- **Fewer good players kept together.** Inference, not a measured result in this study: a hard cap forces clubs to break up winning rosters when stars get raises. It also limits how much an owner who wants to reinvest revenue in the team can spend, which is what fans usually ask for.
+
+This study's data point the same way. A floor alone delivers about three-quarters of the cap-and-floor's reduction in the top-to-bottom payroll ratio, so most of the competitive-balance benefit is available without the costs above.
+
+## Author's view
+
+This section is my opinion, based on the findings above.
+
+I do not necessarily support a salary cap, but the gap in spending is too wide. In 2026, five clubs spent 29% of all payroll, and the highest payroll was more than five times the lowest. The data point to the bottom of the league as the bigger problem: the top quartile gains a lot from spending, while the bottom two quartiles win about the same and several of those clubs spend well under 40% of their revenue.
+
+The NHL's experience shows what a cap can cost: lost seasons, escrow and constant workarounds. That makes a floor the most direct fix. A floor alone delivers about three-quarters of the full cap-and-floor's reduction in the top-to-bottom payroll ratio (5.13x to 2.40x, versus 1.43x) without cutting any player's pay. Other options that address the gap without a hard cap:
+
+- **A revenue-linked floor**, such as 50% of each club's revenue, so the requirement fits each market.
+- **Revenue sharing tied to spending.** The 2012-2016 CBA required revenue-sharing recipients to keep a 40-man payroll at least 25% larger than the amount they received ([Cot's CBA history](https://legacy.baseballprospectus.com/compensation/cots/league-info/cba-history/)). Bringing that back is a precedent both sides have already agreed to once.
+- **Higher luxury-tax rates at the top**, with the money directed to the floor. The 2026 tax bill alone would cover most of the floor gap.
+
+## The lockout and minor leaguers
+
+A common view is that the lockout hurts minor league players the most. The details are more specific:
+
+- **Most minor leaguers are not locked out.** Players not on a 40-man roster are covered by a separate minor league agreement that runs through December 1, 2027 and includes a no-strike, no-lockout clause ([Baseball America](https://www.baseballamerica.com/stories/how-to-get-your-baseball-fix-during-the-mlb-lockout/), [CBS Sports](https://www.cbssports.com/mlb/news/mlb-lockout-logistics-cba-negotiations-free-agency-2027-season/)).
+- **Minor leaguers on 40-man rosters are hit hardest.** They are locked out with the major leaguers, so they lose access to team facilities, coaches, doctors and rehab staff, even though most earn far less than big-league salaries ([SI](https://www.si.com/fannation/mlb/fastball/news/what-the-mlb-lockout-means-for-minor-leaguers-on-40-man-rosters-alyssa3), [Reds Minor Leagues](https://www.redsminorleagues.com/2026/12/02/what-does-a-lockout-mean-for-minor-league-baseball-in-2027/)). Eight Top-100 prospects were added to 40-man rosters before the lockout and are now cut off ([Yahoo Sports](https://www.yahoo.com/mlb/articles/fan-guide-mlb-lockout-ii-123544437.html)).
+- **The pay gap is large.** In 2026, the MLB minimum is $780,000. A 40-man player in the minors on a first contract earns at a $63,600 annual rate, and one on a second contract at $127,100 ([Cot's CBA history](https://legacy.baseballprospectus.com/compensation/cots/league-info/cba-history/)). The first minor league CBA set minimums from $19,800 (Rookie) to $35,800 (Triple-A) ([Hofstra Law Review](https://hofstralawreview.org/wp-content/uploads/2026/02/BB.3.McGuinness.pdf)). MLB's proposal would raise the two 40-man minor league rates to $73,400 and $146,700 ([AP](https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce)).
+- **Player movement is frozen.** The Rule 5 draft was postponed, and MLB sent clubs a memo setting out lockout procedures ([Yahoo Sports](https://sports.yahoo.com/mlb/articles/why-minor-league-baseball-not-170000388.html), [MLB Trade Rumors](https://www.mlbtraderumors.com/2026/10/mlb-sends-memo-to-teams-outlining-lockout-procedures.html)).
+
 ## Recommendation
 
 For a club below the floor, using the Cardinals as the example:
 
 1. Plan for the floor as a three-season commitment, not a one-year number. Under the proposal, St. Louis would need about $540.6M of CBT payroll across the three-season window starting in 2028 and at least $162.2M in 2028 itself. Use 2027, before the system starts, to sign players whose AAV carries into 2028–2030 rather than making one large jump in 2028.
-2. Spend for efficiency, not just to reach the number. Payroll explains only about a fifth of win variation, and the clubs that beat their payroll most (Milwaukee, Tampa Bay, Cleveland) did it on below-average budgets. Track wins versus payroll expectation and payroll per marginal win as decision KPIs for every commitment.
+2. Spend for efficiency, not just to reach the number. Over 20 seasons, payroll explains about 13% of win variation, and the clubs that beat their payroll most (Milwaukee, Tampa Bay, Cleveland) did it on below-average budgets. Track wins versus payroll expectation and payroll per marginal win as decision KPIs for every commitment.
 3. Size the upside honestly. On the historical relationship, $73M of added payroll is associated with about 5 more wins: 5.3 (95% CI 3.7–6.8) on the pooled model and 4.8 (1.6–8.0) when each club is compared with its own average. The 2026 slope alone gives 2.7, with an interval that includes zero (−0.7 to 6.2). That is meaningful but not transformative, and it is correlation, not a guarantee. Pair it with player-development investment, not instead of it.
 4. Keep contracts short and simple. Under a floor, non-deferred money counts in full, and short deals limit the risk shown by Rendon, Strasburg and Pujols. Use one-to-three-year deals and front-loaded salaries to reach the floor, and save long guarantees for players whose health and age profile support them.
 
-For the league-level debate: the band would sharply cut payroll inequality (Gini −63%), but the data show on-field parity was already improving while payroll spread widened. A floor works more as a spending guarantee than as a parity fix.
+For the league-level debate: the cap-and-floor would sharply cut payroll inequality (Gini −63%), but a floor alone gets most of the way there without cutting player pay (Gini −38%). On-field parity was already improving from 2021 to 2026 while payroll spread widened, so a floor works more as a spending guarantee than as a parity fix.
 
 ## Limitations
 
-- Payrolls are Spotrac's CBT estimates, not MLB's official figures. They reconcile to MLB's published totals within about 4%.
-- Six seasons is a small sample. Correlations vary widely by year (0.22–0.63), and the 2023 and 2026 single-season results are not statistically significant.
-- Pooled club-seasons are not independent. The between-club and within-club models address this, and both remain significant.
-- All relationships are correlational. Payroll and wins influence each other, since winning clubs add salary at the deadline and losing clubs shed it. The within-club model does not remove this reverse causality.
-- The notable-contracts table is a hand-picked set of examples with one or two sources per row, not a complete list of deferred or underperforming deals. Snell's deferred amount is reported between $60M and $66M; the table uses ESPN's $66M.
+- Correlation is not causation. Analysis 13 shows payroll is mostly set before results, but richer clubs may also differ in scouting, development and front-office quality.
+- 2006-2026 uses opening-day payroll from Cot's; 2021-2026 uses Spotrac's luxury-tax payroll. They measure different things (Cot's opening day excludes in-season moves and benefits), so results are compared within each source, not mixed.
+- Spotrac matches AP's official year-end figures within 3% for 2021-2025. 2026 year-end figures are provisional.
+- Single seasons of 30 clubs are noisy: 11 of 21 are not significant on their own. Pooled club-seasons are not independent, which the between-club and within-club models address.
+- 2020 is excluded from pooled results because of its 60-game, prorated format.
+- Forbes revenue and operating income are estimates. FanGraphs' dollars per WAR is a market average, and bWAR is one of several WAR models.
+- The contracts are hand-picked examples, not a random sample. Snell's deferred amount is reported between $60M and $66M; the table uses ESPN's $66M.
+- Policy scenarios are static and assume full compliance with no change in club behavior.
 - The 2028 floor and cap are proposals in an ongoing negotiation and may change.
 
 ## How to run
 
-Requires PostgreSQL 14+ and Python 3 (used only to stream JSON files into `COPY`).
+Requires PostgreSQL 14+ and Python 3 (used to stream JSON into `COPY` and draw charts with matplotlib).
 
 ```bash
 createdb mlb_cba
-PGDATABASE=mlb_cba ./scripts/build.sh          # rebuild, run checks, write outputs/
+PGDATABASE=mlb_cba ./scripts/build.sh          # verify input checksums, rebuild, run checks, write outputs/
 PGDATABASE=mlb_cba ./scripts/mutation_test.sh  # prove the checks catch defects
+python3 scripts/make_charts.py                 # redraw charts from outputs/
 ```
 
-The GitHub Actions workflow in `.github/workflows/ci.yml` runs both scripts against a fresh PostgreSQL service on every push.
+The GitHub Actions workflow in `.github/workflows/ci.yml` runs the build and mutation tests against a fresh PostgreSQL service on every push, then fails if any committed output differs from the rebuilt one.
 
 ## Repository layout
 
 ```
-data/raw/            source files exactly as retrieved (Spotrac extracts, MLB Stats API JSON)
-data/reference/      curated reference data (crosswalk, thresholds, proposal terms, notable contracts)
+data/raw/            source files exactly as retrieved (Cot's, Spotrac, MLB Stats API JSON, Baseball-Reference)
+data/reference/      curated reference data (crosswalk, thresholds, proposals, contracts, Forbes, FanGraphs $/WAR)
+data/SHA256SUMS      checksums for every input file
 sql/00-04_*.sql      schemas, raw tables, staging, core model, marts
 sql/tests/           data-quality checks
-sql/analysis/        eleven analysis queries, one CSV each in outputs/
-scripts/             build and mutation-test runners
+sql/analysis/        21 analysis queries, one CSV each in outputs/
+scripts/             build, mutation-test and chart scripts
 outputs/             query results and QA results
-docs/                data dictionary, QA log, charts
+docs/                published report (index.html), data dictionary, QA log, charts
 ```
+
+## License and citation
+
+Code is MIT licensed (see [LICENSE](LICENSE)). Data in `data/` belongs to its original sources and is included for reproducibility only. To cite this study, use [CITATION.cff](CITATION.cff).
 
 Author: Michael Uretzky · [github.com/michaeluretzky](https://github.com/michaeluretzky)

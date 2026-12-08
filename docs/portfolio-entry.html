@@ -2,12 +2,13 @@
 <article class="project-card">
   <h3>MLB Payroll, Competitive Balance &amp; the 2028 Salary Floor</h3>
   <p class="project-meta">PostgreSQL · Dimensional modeling · Data quality testing · Executive recommendation</p>
-  <p>End-to-end SQL case study tied to the 2026 MLB lockout. Built a layered PostgreSQL warehouse (raw → staging → star schema → marts) from 180 club-seasons of public payroll and standings data, with 24 automated data-quality checks, confidence intervals on every estimate, mutation tests and CI. The Cardinals, my favorite team, are the case example.</p>
+  <p>End-to-end SQL case study tied to the 2026 MLB lockout. Built a layered PostgreSQL warehouse (raw → staging → star schema → marts) from 630 club-seasons (2006–2026) of public payroll and standings data, with 37 automated data-quality checks, confidence intervals on every estimate, mutation tests and CI. The Cardinals, my favorite team, are the case example.</p>
   <ul>
     <li>Reproduced MLB's list of 12 below-floor and 8 above-cap clubs exactly; reconciled dollar totals to within 4% and documented the variance.</li>
-    <li>Found payroll explains only ~20% of win variation (r = 0.44, 95% CI 0.32–0.55), and on-field parity improved even as payroll spread widened.</li>
+    <li>Over 20 full seasons, payroll explains about 13% of win variation (r = 0.36, 95% CI 0.29–0.43); the top quartile won 10 of 20 titles, the bottom quartile none.</li>
+    <li>Showed payroll is mostly set before results (opening-day vs year-end r = 0.97), and that a floor alone delivers most of the cap's payroll compression without cutting player pay.</li>
     <li>Showed how deferred salary (Ohtani, Skubal, Suzuki) and long guarantees that went wrong (Rendon, Strasburg, Pujols) change what a payroll number means under a cap and floor.</li>
     <li>Sized the Cardinals' $73M floor gap (about 5 added wins, 95% CI 3.7–6.8) and recommended a three-season spending plan built around efficiency KPIs.</li>
   </ul>
-  <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance" target="_blank" rel="noopener">View the repo on GitHub</a></p>
+  <p><a href="https://michaeluretzky.github.io/mlb-payroll-competitive-balance/" target="_blank" rel="noopener">Read the report</a> · <a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance" target="_blank" rel="noopener">View the code on GitHub</a></p>
 </article>

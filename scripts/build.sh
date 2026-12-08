@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 DB="${PGDATABASE:-mlb_cba}"
 PSQL=(psql -X -q -v ON_ERROR_STOP=1 -d "$DB")
 
+echo "==> verify frozen raw and reference files (data/SHA256SUMS)"
+sha256sum --quiet -c data/SHA256SUMS
+
 echo "==> schemas and raw tables"
 "${PSQL[@]}" -f sql/00_schemas.sql -f sql/01_raw_tables.sql
 
@@ -32,6 +35,11 @@ echo "==> load reference tables"
 \copy ref.mlb_reported_impact FROM 'data/reference/mlb_reported_impact.csv' WITH (FORMAT csv, HEADER)
 \copy ref.mlb_reported_clubs  FROM 'data/reference/mlb_reported_floor_clubs.csv' WITH (FORMAT csv, HEADER)
 \copy ref.notable_contracts   FROM 'data/reference/notable_contracts.csv'   WITH (FORMAT csv, HEADER)
+\copy ref.forbes_team_revenue FROM 'data/reference/forbes_team_revenue_2025.csv' WITH (FORMAT csv, HEADER)
+\copy ref.ap_opening_day_sample FROM 'data/reference/ap_opening_day_2026_sample.csv' WITH (FORMAT csv, HEADER)
+\copy ref.dollars_per_war     FROM 'data/reference/dollars_per_war.csv'     WITH (FORMAT csv, HEADER)
+\copy raw.cots_payroll (team_slug, season, opening_day_payroll, opening_day_rank, year_end_40man_payroll, year_end_40man_rank, cbt_40man_payroll, cbt_40man_rank, source_url) FROM 'data/raw/cots_payrolls_2006_2026.csv' WITH (FORMAT csv, HEADER)
+\copy raw.bref_player_seasons (player, season, stat_group, team, bwar, games, games_started, pa, ip, ops, ops_plus, era, era_plus, whip, source_url) FROM 'data/raw/bref_player_seasons.csv' WITH (FORMAT csv, HEADER)
 SQL
 
 echo "==> staging, core model, marts"

@@ -1,0 +1,3 @@
+benchmark,usd_per_war,period,note,source_url
+fa_overall_avg_2020_2026,10620000,2020-2026,FanGraphs average free-agent cost per projected WAR (all tiers),https://blogs.fangraphs.com/what-are-teams-paying-for-a-win-in-free-agency-2026-edition/
+fa_2plus_war_avg_2020_2026,11760000,2020-2026,FanGraphs average free-agent cost per projected WAR for 2+ WAR players,https://blogs.fangraphs.com/what-are-teams-paying-for-a-win-in-free-agency-2026-edition/

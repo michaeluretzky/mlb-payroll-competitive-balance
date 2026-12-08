@@ -1,21 +1,31 @@
 check_id,check_name,layer,severity,failing_rows,status,detail
+B01,Forbes revenue table has all 30 clubs and each maps to a franchise,ref,error,0,PASS,
+B02,"Player-season stats are plausible (bWAR -5 to 15, OPS+ and ERA+ 0 to 400, games 0 to 163) and every non-future contract player has stats",stg,error,0,PASS,
+B03,"Games recorded in the contract reference match Baseball-Reference game logs (Rendon games, Strasburg starts)",ref,error,0,PASS,
 C01,Every season has exactly 30 parsed Spotrac payroll rows,stg,error,0,PASS,
 C02,Every Spotrac team code maps to exactly one franchise for its season,core,error,0,PASS,
 C03,No payroll rows lost between staging and core,core,error,0,PASS,
-C04,Payroll and results facts cover the same franchise-seasons (full outer join orphans),core,error,0,PASS,
+C04,"Spotrac payroll and results facts cover the same franchise-seasons, 2021-2026 (full outer join orphans)",core,error,0,PASS,
 C05,Mart has 180 rows (30 clubs x 6 seasons) and one row per franchise-season,mart,error,0,PASS,
 C06,Cap/floor exposure view is unique per proposal x club (guards against join fan-out),mart,error,0,PASS,
 C07,Mart six-season totals tie back to the core facts (payroll dollars and wins),mart,error,0,PASS,
+C08,Payroll history has 30 clubs in every season 2006-2026 and covers every results row,core,error,0,PASS,
+C09,"Long-run mart has 630 rows (30 clubs x 21 seasons), one per franchise-season, and ties to core wins",mart,error,0,PASS,
 F01,Athletics relocation (OAK -> ATH) keeps one continuous franchise across 6 seasons,core,error,0,PASS,ATH -> OAK
+H01,Opening-day payroll is within a plausible band ($10M-$400M; 2020 figures are prorated),core,error,0,PASS,
+H02,Published opening-day rank within 3 places of the rank recomputed from parsed dollars (2020 excluded: Cot's ranks it on full-season salaries),core,warn,2,WARN,"2012:baltimore-orioles published 12 vs 20, 2014:minnesota-twins published 18 vs 23"
+H03,AP luxury-tax payroll is present for every club 2012-2026 and absent before 2012 (Cot's publishes it from 2012),core,error,0,PASS,
+H04,Published opening-day rank within 1 place of the recomputed rank for at least 90% of club-seasons (parsing sanity),core,error,0,PASS,share within 1 place: 96.5%
 K01,Notable contracts: deferred and luxury-tax values never exceed the headline value,ref,error,0,PASS,
 K02,"Notable contracts: deferral dates are complete and ordered, and every row has a source",ref,error,0,PASS,
 R01,League wins equal league losses every season,core,error,0,PASS,
 R02,League run differential nets to zero every season,core,error,0,PASS,
 R03,Run differential equals runs scored minus runs allowed,core,error,0,PASS,
 R04,Exactly one World Series champion per season,core,error,0,PASS,
-R05,"Postseason field size matches format (10 clubs in 2021, 12 from 2022)",core,error,0,PASS,
+R05,"Postseason field size matches the format of each season (8 to 2011, 10 to 2019, 16 in 2020, 10 in 2021, 12 from 2022)",core,error,0,PASS,
 R06,Every division champion made the postseason,core,error,0,PASS,
-R07,"Clubs that finished short of 162 games (unplayed rainouts, not data loss)",core,warn,6,WARN,"2021:ATL=161, 2021:COL=161, 2024:CLE=161, 2024:HOU=161, 2026:NYY=161, 2026:BAL=161"
+R07,"Clubs that played a different number of games than scheduled (unplayed rainouts or tiebreaker games, not data loss)",core,warn,42,WARN,"2006:STL=161, 2006:SF=161, 2007:COL=163, 2007:SD=163, 2008:BAL=161, 2008:CWS=163, 2008:MIN=163, 2008:OAK=161, 2008:FLA=161, 2008:WSH=161, 2008:CHC=161, 2008:HOU=161, 2009:MIN=163, 2009:DET=163, 2009:CHC=161, 2009:PIT=161, 2011:WSH=161, 2011:LAD=161, 2013:TB=163, 2013:TEX=163, 2015:CLE=161, 2015:DET=161, 2016:CLE=161, 2016:DET=161, 2016:MIA=161, 2016:ATL=161, 2018:MIA=161, 2018:MIL=163, 2018:CHC=163, 2018:PIT=161, 2018:LAD=163, 2018:COL=163, 2019:CWS=161, 2019:DET=161, 2020:DET=58, 2020:STL=58, 2021:ATL=161, 2021:COL=161, 2024:CLE=161, 2024:HOU=161, 2026:NYY=161, 2026:BAL=161"
+R08,No club played more than 2 games off its schedule (larger gaps mean a lost or duplicated standings row),core,error,0,PASS,
 V01,CBT payroll is within a plausible band ($30M-$500M),core,error,0,PASS,
 V02,Tax status agrees with payroll vs threshold (Non-Tax <=> at or under threshold),core,error,0,PASS,
 V03,Estimated tax bill is positive only for clubs over the threshold,core,error,0,PASS,
@@ -23,3 +33,6 @@ V04,Listed payroll components never exceed total CBT payroll,core,error,0,PASS,
 X01,Spotrac W-L record matches official MLB Stats API record,core,error,0,PASS,
 X02,Modeled below-floor and above-cap club lists match MLB's published lists exactly,mart,error,0,PASS,
 X03,Modeled floor/cap dollar totals within 5% of MLB's published totals,mart,warn,0,PASS,cap: modeled $507.8M vs MLB $528.0M (-3.8%); floor: modeled $661.8M vs MLB $636.0M (+4.1%)
+X04,Spotrac luxury-tax payroll within 10% of AP year-end luxury-tax payroll (2021-2025 final seasons),core,warn,0,PASS,
+X05,Spotrac and AP luxury-tax payrolls rank clubs almost identically each season (Spearman rho >= 0.95),core,error,0,PASS,
+X06,Cot's 2026 opening-day payroll within 5% of AP's published opening-day figure (4-club sample),core,warn,1,WARN,"CLE +15.1%, LAD +0.2%, NYM +0.7%, STL -1.1%"
