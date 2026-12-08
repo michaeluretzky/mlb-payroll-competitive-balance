@@ -131,7 +131,18 @@ footer p{margin:0 0 8px;max-width:80ch}
   .layout{padding:32px 0 64px}
   article > h2{font-size:25px;margin-top:48px}
   article h3{font-size:19px;margin-top:40px}
-  table{font-size:13.5px;min-width:560px}
+  table{font-size:14.5px}
+  td:first-child{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack tr{padding:10px 0}
+  table.stack tbody tr+tr{border-top:1px solid var(--line)}
+  table.stack tbody tr+tr td{border-top:0}
+  table.stack td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:3px 0;text-align:right}
+  table.stack td::before{content:attr(data-label);flex:0 0 46%;text-align:left;color:var(--muted);font-weight:400}
+  table.stack td:first-child{display:block;text-align:left;font-weight:700;color:var(--ink);padding:0 0 4px}
+  table.stack td:first-child::before{content:none}
+  table.stack td.num{padding-left:0}
 }
 @media print{
   .masthead nav,.toc,.toc-mobile{display:none}
@@ -187,16 +198,16 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li>The relationship is stable and noisy. Every full-season era from 2006 to 2026 shows r between 0.32 and 0.42, but 11 of the 21 single seasons, including 2023 and 2026, are not statistically significant on their own.</li>
 <li>Payroll is mostly set before results, so the link is not just winners adding salary. Opening-day and year-end payroll correlate at 0.97. In-season payroll changes have no significant link to winning (r = 0.07, 95% CI -0.03 to 0.17).</li>
 <li>The advantage sits at the very top. Since 2006, the top payroll quartile won 10 of 20 World Series and made the postseason 51% of the time. The bottom quartile won none, and the third and fourth quartiles averaged nearly the same wins (77.7 and 77.1 per 162).</li>
-<li>Spending is the most concentrated it has been in 21 seasons. In 2026, the five biggest payrolls spent 29.3% of league opening-day payroll, up from 24.2% in 2018. On-field parity still improved from 2021 to 2026, and Milwaukee won the 2026 World Series with the 19th-highest payroll.</li>
+<li>Spending is the most concentrated it has been in 21 seasons. In 2026, the five biggest payrolls spent 29.3% of league opening-day payroll, up from 24.2% in 2018. On-field parity still improved from 2021 to 2026, and Milwaukee won the 2026 World Series with the 19th-highest luxury-tax payroll (20th on opening day).</li>
 <li>Low payrolls are not explained by low revenue alone. In 2025, MLB clubs spent 49.1% of Forbes-estimated revenue on luxury-tax payroll. Miami (27.2%), Pittsburgh (32.9%), Tampa Bay (35.7%), the Athletics (36.9%) and Cleveland (38.0%) spent the lowest shares, and Forbes estimates each had positive operating income.</li>
 <li>The Cardinals' gap is new. St. Louis spent at or above the league average on opening day every season from 2006 to 2024, then fell to 0.57x in 2026, its lowest in 21 seasons. It now needs +$73.0M (+68%) to reach the floor.</li>
 <li>A floor does most of the work without a cap. A floor alone would cut the top-to-bottom payroll ratio from 5.13x to 2.40x and add $662M of player pay. MLB's cap-and-floor would cut it to 1.43x, but also remove $508M from the top clubs. The 2026 luxury tax ($490M) would cover about 74% of the floor gap.</li>
-<li>A contract-length limit works without a cap. MLB's proposal would hold free agents who change teams to five years (six to re-sign). In the study's long contracts, the four failed deals paid $290.9M after year five for -2.3 bWAR combined. A limit cuts that tail risk but not early injury risk, and it ends deals that work, such as Betts's.</li>
-<li>A cap has real costs. The NHL lost its entire 2004-05 season over one and locked out again in 2012-13, and its players gave up pay through escrow. MLB's last cap proposal, in 1994, cost the World Series.</li>
+<li>A contract-length limit works without a cap. MLB's proposal would hold free agents who change teams to five years (six to re-sign). In the study's long contracts, the four failed deals cost $290.9M (at headline average salary) after year five for -2.3 bWAR combined. A limit cuts that tail risk but not early injury risk, and it ends deals that work, such as Betts's.</li>
+<li>A cap has real costs. The NHL lost its entire 2004-05 season over one and locked out again in 2012-13, and its players gave up pay through escrow. MLB's last cap proposal, in 1994, cost the World Series. Twenty-one seasons into its cap, the NHL has had no more different champions than MLB (13 each from 2006 to 2026), and it still needed new rules in 2025 to stop LTIR workarounds and deferrals.</li>
 <li>Headline contract values overstate what counts, and long deals are risky. Ohtani's $700M deal counts about $46M a year toward the tax, not $70M. On Baseball-Reference WAR, the Rendon, Strasburg and Chris Davis deals each returned $176M-$228M less than their cost at market rates.</li>
 </ul>
 <h2 id="data-sources">Data sources</h2>
-<div class="table-block"><p class="table-caption"><span class="label">Table 1</span> Data sources</p><div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 1</span> Data sources</p><div aria-label="Table 1" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Source</th>
@@ -208,67 +219,67 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td><a href="https://legacy.baseballprospectus.com/compensation/cots/" rel="noopener" target="_blank">Cot's Baseball Contracts</a> (Baseball Prospectus), one page per club</td>
-<td>Opening-day payroll and rank, year-end 40-man payroll, AP luxury-tax payroll (2012+)</td>
-<td>Club-season</td>
-<td class="num">2006-2026</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source"><a href="https://legacy.baseballprospectus.com/compensation/cots/" rel="noopener" target="_blank">Cot's Baseball Contracts</a> (Baseball Prospectus), one page per club</td>
+<td data-label="What it provides">Opening-day payroll and rank, year-end 40-man payroll, AP luxury-tax payroll (2012+)</td>
+<td data-label="Grain">Club-season</td>
+<td class="num" data-label="Seasons">2006-2026</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td><a href="https://www.spotrac.com/mlb/tax/_/year/2026" rel="noopener" target="_blank">Spotrac MLB Tax Tracker</a></td>
-<td>CBT payroll, tax status, estimated tax bill, payroll components, threshold</td>
-<td>Club-season</td>
-<td class="num">2021-2026</td>
-<td class="num">2026-12-05</td>
+<td data-label="Source"><a href="https://www.spotrac.com/mlb/tax/_/year/2026" rel="noopener" target="_blank">Spotrac MLB Tax Tracker</a></td>
+<td data-label="What it provides">CBT payroll, tax status, estimated tax bill, payroll components, threshold</td>
+<td data-label="Grain">Club-season</td>
+<td class="num" data-label="Seasons">2021-2026</td>
+<td class="num" data-label="Retrieved">2026-12-05</td>
 </tr>
 <tr>
-<td><a href="https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&amp;season=2026&amp;standingsTypes=regularSeason" rel="noopener" target="_blank">MLB Stats API</a> standings and postseason schedule</td>
-<td>Wins, losses, runs, division titles, every postseason game</td>
-<td>Club-season, game</td>
-<td class="num">2006-2026</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source"><a href="https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&amp;season=2026&amp;standingsTypes=regularSeason" rel="noopener" target="_blank">MLB Stats API</a> standings and postseason schedule</td>
+<td data-label="What it provides">Wins, losses, runs, division titles, every postseason game</td>
+<td data-label="Grain">Club-season, game</td>
+<td class="num" data-label="Seasons">2006-2026</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td><a href="https://www.baseball-reference.com/" rel="noopener" target="_blank">Baseball-Reference</a> player pages</td>
-<td>bWAR, OPS+, ERA+, games, plate appearances, starts, innings</td>
-<td>Player-season</td>
-<td class="num">Contract years</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source"><a href="https://www.baseball-reference.com/" rel="noopener" target="_blank">Baseball-Reference</a> player pages</td>
+<td data-label="What it provides">bWAR, OPS+, ERA+, games, plate appearances, starts, innings</td>
+<td data-label="Grain">Player-season</td>
+<td class="num" data-label="Seasons">Contract years</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td><a href="https://blogs.fangraphs.com/what-are-teams-paying-for-a-win-in-free-agency-2026-edition/" rel="noopener" target="_blank">FanGraphs</a></td>
-<td>Free-agent market price per WAR, by season</td>
-<td>Season</td>
-<td class="num">2016-2026</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source"><a href="https://blogs.fangraphs.com/what-are-teams-paying-for-a-win-in-free-agency-2026-edition/" rel="noopener" target="_blank">FanGraphs</a></td>
+<td data-label="What it provides">Free-agent market price per WAR, by season</td>
+<td data-label="Grain">Season</td>
+<td class="num" data-label="Seasons">2016-2026</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td><a href="https://www.forbes.com/lists/mlb-valuations/" rel="noopener" target="_blank">Forbes</a> team valuations</td>
-<td>Revenue and operating income (estimates)</td>
-<td>Club</td>
-<td class="num">2025</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source"><a href="https://www.forbes.com/lists/mlb-valuations/" rel="noopener" target="_blank">Forbes</a> team valuations</td>
+<td data-label="What it provides">Revenue and operating income (estimates)</td>
+<td data-label="Grain">Club</td>
+<td class="num" data-label="Seasons">2025</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td><a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a> opening-day payroll reporting</td>
-<td>Independent check on Cot's opening-day figures</td>
-<td>Club</td>
-<td class="num">2026 sample</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source"><a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a> opening-day payroll reporting</td>
+<td data-label="What it provides">Independent check on Cot's opening-day figures</td>
+<td data-label="Grain">Club</td>
+<td class="num" data-label="Seasons">2026 sample</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td>Contract reporting from <a href="https://apnews.com/article/ohtani-dodgers-deferred-27aa3212bac2c454d4ef814d7fea0291" rel="noopener" target="_blank">AP</a>, <a href="https://www.espn.co.uk/mlb/story/_/id/42815541/mlb-offseason-2024-25-free-agency-los-angeles-dodgers-deferrals-1-billion-snell-ohtani" rel="noopener" target="_blank">ESPN</a>, <a href="https://blogs.fangraphs.com/the-value-of-deferred-money-in-the-chris-davis-deal/" rel="noopener" target="_blank">FanGraphs</a> and others (one source URL per row)</td>
-<td>Deferred amounts, payout windows, luxury-tax values for 11 notable contracts</td>
-<td>Contract</td>
-<td class="num">-</td>
-<td class="num">2026-12-08</td>
+<td data-label="Source">Contract reporting from <a href="https://apnews.com/article/ohtani-dodgers-deferred-27aa3212bac2c454d4ef814d7fea0291" rel="noopener" target="_blank">AP</a>, <a href="https://www.espn.co.uk/mlb/story/_/id/42815541/mlb-offseason-2024-25-free-agency-los-angeles-dodgers-deferrals-1-billion-snell-ohtani" rel="noopener" target="_blank">ESPN</a>, <a href="https://blogs.fangraphs.com/the-value-of-deferred-money-in-the-chris-davis-deal/" rel="noopener" target="_blank">FanGraphs</a> and others (one source URL per row)</td>
+<td data-label="What it provides">Deferred amounts, payout windows, luxury-tax values for 11 notable contracts</td>
+<td data-label="Grain">Contract</td>
+<td class="num" data-label="Seasons">-</td>
+<td class="num" data-label="Retrieved">2026-12-08</td>
 </tr>
 <tr>
-<td><a href="https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target" rel="noopener" target="_blank">MLB.com proposal coverage</a> and <a href="https://www.mlb.com/level-the-playing-field/fact-sheets/transition-proposal" rel="noopener" target="_blank">fact sheet</a></td>
-<td>Cap, floor, affected club lists, MLB's reported dollar totals</td>
-<td>Proposal</td>
-<td class="num">2028</td>
-<td class="num">2026-12-05</td>
+<td data-label="Source"><a href="https://www.mlb.com/news/mlb-increases-cap-and-floor-in-latest-proposal-sets-2028-target" rel="noopener" target="_blank">MLB.com proposal coverage</a> and <a href="https://www.mlb.com/level-the-playing-field/fact-sheets/transition-proposal" rel="noopener" target="_blank">fact sheet</a></td>
+<td data-label="What it provides">Cap, floor, affected club lists, MLB's reported dollar totals</td>
+<td data-label="Grain">Proposal</td>
+<td class="num" data-label="Seasons">2028</td>
+<td class="num" data-label="Retrieved">2026-12-05</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -285,28 +296,28 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Completeness and grain</td>
-<td>30 clubs in every season 2006-2026; every source code maps to exactly one franchise; no rows lost between layers; no join fan-out; mart totals tie back to core</td>
+<td data-label="Group">Completeness and grain</td>
+<td data-label="Examples">30 clubs in every season 2006-2026; every source code maps to exactly one franchise; no rows lost between layers; no join fan-out; mart totals tie back to core</td>
 </tr>
 <tr>
-<td>Validity</td>
-<td>Payroll within a plausible band; tax status consistent with payroll vs threshold; player stats within plausible ranges</td>
+<td data-label="Group">Validity</td>
+<td data-label="Examples">Payroll within a plausible band; tax status consistent with payroll vs threshold; player stats within plausible ranges</td>
 </tr>
 <tr>
-<td>Internal consistency</td>
-<td>League wins = league losses; run differential nets to zero; one champion per season; postseason field matches each season's format (8, 10, 16 in 2020, 12)</td>
+<td data-label="Group">Internal consistency</td>
+<td data-label="Examples">League wins = league losses; run differential nets to zero; one champion per season; postseason field matches each season's format (8, 10, 16 in 2020, 12)</td>
 </tr>
 <tr>
-<td>Cross-source reconciliation</td>
-<td>Spotrac W-L matches the official MLB record; Cot's published payroll ranks match ranks recomputed from its dollars; Spotrac matches AP's year-end luxury-tax payrolls; Cot's matches AP's opening-day figures; modeled floor and cap club lists match MLB's lists exactly</td>
+<td data-label="Group">Cross-source reconciliation</td>
+<td data-label="Examples">Spotrac W-L matches the official MLB record; Cot's published payroll ranks match ranks recomputed from its dollars; Spotrac matches AP's year-end luxury-tax payrolls; Cot's matches AP's opening-day figures; modeled floor and cap club lists match MLB's lists exactly</td>
 </tr>
 <tr>
-<td>Continuity</td>
-<td>The Athletics' relocation keeps one continuous franchise</td>
+<td data-label="Group">Continuity</td>
+<td data-label="Examples">The Athletics' relocation keeps one continuous franchise</td>
 </tr>
 <tr>
-<td>Contract reference</td>
-<td>Deferred and luxury-tax values never exceed the headline value; payout dates are complete and in order; every row has a source; games match Baseball-Reference</td>
+<td data-label="Group">Contract reference</td>
+<td data-label="Examples">Deferred and luxury-tax values never exceed the headline value; payout dates are complete and in order; every row has a source; games match Baseball-Reference</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -318,7 +329,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 </ul>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/scripts/mutation_test.sh" rel="noopener" target="_blank"><code>scripts/mutation_test.sh</code></a> injects 15 known defects, such as a dropped row, a wrong win total, an overlapping code mapping, a payroll typo, a missing 2006 club, or a deferral larger than its contract, and confirms the expected checks fail each time. All 15 are caught.</p>
 <h3 id="reconciliation-to-mlbs-numbers">Reconciliation to MLB's numbers</h3>
-<div class="table-block"><p class="table-caption"><span class="label">Table 3</span> Reconciliation to MLB's numbers</p><div aria-label="Table 3" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 3</span> Reconciliation to MLB's numbers</p><div aria-label="Table 3" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Side</th>
@@ -331,20 +342,20 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Floor</td>
-<td class="num">12</td>
-<td class="num">12</td>
-<td class="num">$636.0M</td>
-<td class="num">$661.8M</td>
-<td class="num">+4.1%</td>
+<td data-label="Side">Floor</td>
+<td class="num" data-label="MLB clubs">12</td>
+<td class="num" data-label="Modeled clubs">12</td>
+<td class="num" data-label="MLB total">$636.0M</td>
+<td class="num" data-label="Modeled total">$661.8M</td>
+<td class="num" data-label="Variance">+4.1%</td>
 </tr>
 <tr>
-<td>Cap</td>
-<td class="num">8</td>
-<td class="num">8</td>
-<td class="num">$528.0M</td>
-<td class="num">$507.8M</td>
-<td class="num">−3.8%</td>
+<td data-label="Side">Cap</td>
+<td class="num" data-label="MLB clubs">8</td>
+<td class="num" data-label="Modeled clubs">8</td>
+<td class="num" data-label="MLB total">$528.0M</td>
+<td class="num" data-label="Modeled total">$507.8M</td>
+<td class="num" data-label="Variance">−3.8%</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -352,7 +363,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <h2 id="findings">Findings</h2>
 <h3 id="1-twenty-seasons-of-payroll-and-winning-2006-2026">1. Twenty seasons of payroll and winning (2006-2026)</h3>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/12_long_run_payroll_vs_wins.sql" rel="noopener" target="_blank"><code>sql/analysis/12_long_run_payroll_vs_wins.sql</code></a> uses opening-day payroll relative to the league average in each season.</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 4</span> Payroll and win percentage by sample, 2006-2026</p><div aria-label="Table 4" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 4</span> Payroll and win percentage by sample, 2006-2026</p><div aria-label="Table 4" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Sample</th>
@@ -364,53 +375,53 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>2006-2026 excluding 2020</td>
-<td class="num">600</td>
-<td class="num">0.363 (0.291 to 0.430)</td>
-<td class="num">0.382</td>
-<td class="num">2.7</td>
+<td data-label="Sample">2006-2026 excluding 2020</td>
+<td class="num" data-label="Club-seasons">600</td>
+<td class="num" data-label="r with win % (95% CI)">0.363 (0.291 to 0.430)</td>
+<td class="num" data-label="r with run differential">0.382</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">2.7</td>
 </tr>
 <tr>
-<td>2006-2026 including 2020</td>
-<td class="num">630</td>
-<td class="num">0.350 (0.280 to 0.417)</td>
-<td class="num">0.375</td>
-<td class="num">2.7</td>
+<td data-label="Sample">2006-2026 including 2020</td>
+<td class="num" data-label="Club-seasons">630</td>
+<td class="num" data-label="r with win % (95% CI)">0.350 (0.280 to 0.417)</td>
+<td class="num" data-label="r with run differential">0.375</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">2.7</td>
 </tr>
 <tr>
-<td>2006-2011 (8-team postseason)</td>
-<td class="num">180</td>
-<td class="num">0.420 (0.291 to 0.533)</td>
-<td class="num">0.439</td>
-<td class="num">2.7</td>
+<td data-label="Sample">2006-2011 (8-team postseason)</td>
+<td class="num" data-label="Club-seasons">180</td>
+<td class="num" data-label="r with win % (95% CI)">0.420 (0.291 to 0.533)</td>
+<td class="num" data-label="r with run differential">0.439</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">2.7</td>
 </tr>
 <tr>
-<td>2012-2016 CBA</td>
-<td class="num">150</td>
-<td class="num">0.326 (0.175 to 0.462)</td>
-<td class="num">0.293</td>
-<td class="num">2.4</td>
+<td data-label="Sample">2012-2016 CBA</td>
+<td class="num" data-label="Club-seasons">150</td>
+<td class="num" data-label="r with win % (95% CI)">0.326 (0.175 to 0.462)</td>
+<td class="num" data-label="r with run differential">0.293</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">2.4</td>
 </tr>
 <tr>
-<td>2017-2019</td>
-<td class="num">90</td>
-<td class="num">0.323 (0.124 to 0.497)</td>
-<td class="num">0.370</td>
-<td class="num">3.6</td>
+<td data-label="Sample">2017-2019</td>
+<td class="num" data-label="Club-seasons">90</td>
+<td class="num" data-label="r with win % (95% CI)">0.323 (0.124 to 0.497)</td>
+<td class="num" data-label="r with run differential">0.370</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">3.6</td>
 </tr>
 <tr>
-<td>2020 (60 games)</td>
-<td class="num">30</td>
-<td class="num">0.152 (-0.220 to 0.486)</td>
-<td class="num">0.260</td>
-<td class="num">1.6</td>
+<td data-label="Sample">2020 (60 games)</td>
+<td class="num" data-label="Club-seasons">30</td>
+<td class="num" data-label="r with win % (95% CI)">0.152 (-0.220 to 0.486)</td>
+<td class="num" data-label="r with run differential">0.260</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">1.6</td>
 </tr>
 <tr>
-<td>2021-2026</td>
-<td class="num">180</td>
-<td class="num">0.370 (0.237 to 0.490)</td>
-<td class="num">0.414</td>
-<td class="num">2.8</td>
+<td data-label="Sample">2021-2026</td>
+<td class="num" data-label="Club-seasons">180</td>
+<td class="num" data-label="r with win % (95% CI)">0.370 (0.237 to 0.490)</td>
+<td class="num" data-label="r with run differential">0.414</td>
+<td class="num" data-label="Wins per 162 from +25% payroll">2.8</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -418,7 +429,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p>The relationship has not grown or faded much in 20 years. The strongest single seasons were 2016 (r = 0.62) and 2022 (0.59). Eleven seasons are not significant on their own: 2008, 2010, 2012-2015, 2017, 2018, 2020, 2023 and 2026. WAR and wins are not the only lens: run differential and Pythagorean record, which strip out some one-run luck, give the same answer.</p>
 <p>Outcomes by opening-day payroll quartile, 2006-2026 excluding 2020 (<a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/21_long_run_quartiles.sql" rel="noopener" target="_blank"><code>sql/analysis/21_long_run_quartiles.sql</code></a>):</p>
 
-<div class="table-block"><p class="table-caption"><span class="label">Table 5</span> Outcomes by opening-day payroll quartile, 2006-2026 excluding 2020</p><div aria-label="Table 5" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 5</span> Outcomes by opening-day payroll quartile, 2006-2026 excluding 2020</p><div aria-label="Table 5" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Payroll quartile</th>
@@ -429,28 +440,28 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>1 (top)</td>
-<td class="num">86.9</td>
-<td class="num">50.6%</td>
-<td class="num">10 of 20</td>
+<td data-label="Payroll quartile">1 (top)</td>
+<td class="num" data-label="Wins per 162">86.9</td>
+<td class="num" data-label="Postseason rate">50.6%</td>
+<td class="num" data-label="World Series titles">10 of 20</td>
 </tr>
 <tr>
-<td>2</td>
-<td class="num">81.4</td>
-<td class="num">30.6%</td>
-<td class="num">7</td>
+<td data-label="Payroll quartile">2</td>
+<td class="num" data-label="Wins per 162">81.4</td>
+<td class="num" data-label="Postseason rate">30.6%</td>
+<td class="num" data-label="World Series titles">7</td>
 </tr>
 <tr>
-<td>3</td>
-<td class="num">77.7</td>
-<td class="num">25.0%</td>
-<td class="num">3</td>
+<td data-label="Payroll quartile">3</td>
+<td class="num" data-label="Wins per 162">77.7</td>
+<td class="num" data-label="Postseason rate">25.0%</td>
+<td class="num" data-label="World Series titles">3</td>
 </tr>
 <tr>
-<td>4 (bottom)</td>
-<td class="num">77.1</td>
-<td class="num">23.6%</td>
-<td class="num">0</td>
+<td data-label="Payroll quartile">4 (bottom)</td>
+<td class="num" data-label="Wins per 162">77.1</td>
+<td class="num" data-label="Postseason rate">23.6%</td>
+<td class="num" data-label="World Series titles">0</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -465,22 +476,22 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Opening-day payroll index (set before games are played)</td>
-<td class="num">0.353 (0.263 to 0.437)</td>
+<td data-label="Measure">Opening-day payroll index (set before games are played)</td>
+<td class="num" data-label="r with win % (95% CI)">0.353 (0.263 to 0.437)</td>
 </tr>
 <tr>
-<td>Year-end luxury-tax payroll index (AP)</td>
-<td class="num">0.424 (0.338 to 0.502)</td>
+<td data-label="Measure">Year-end luxury-tax payroll index (AP)</td>
+<td class="num" data-label="r with win % (95% CI)">0.424 (0.338 to 0.502)</td>
 </tr>
 <tr>
-<td>In-season change (year-end minus opening day)</td>
-<td class="num">0.069 (-0.031 to 0.167)</td>
+<td data-label="Measure">In-season change (year-end minus opening day)</td>
+<td class="num" data-label="r with win % (95% CI)">0.069 (-0.031 to 0.167)</td>
 </tr>
 </tbody>
 </table></div></div>
 <p>Opening-day and year-end payroll correlate at 0.974, so payroll is mostly set before results. In-season moves add a little, but that link is not significant. Most of the relationship runs from payroll set in advance to wins, not the reverse. This narrows, but does not remove, the causality question: richer clubs may also have better front offices and player development.</p>
 <h3 id="3-the-2021-2026-detail-weak-and-uneven">3. The 2021-2026 detail: weak and uneven</h3>
-<div class="table-block"><p class="table-caption"><span class="label">Table 7</span> Payroll and winning by season, 2021-2026</p><div aria-label="Table 7" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 7</span> Payroll and winning by season, 2021-2026</p><div aria-label="Table 7" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Season</th>
@@ -492,60 +503,60 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>2021</td>
-<td class="num">0.50 (0.17 to 0.73)</td>
-<td class="num">0.25</td>
-<td class="num">1.31 (0.44 to 2.18)</td>
-<td>Yes</td>
+<td data-label="Season">2021</td>
+<td class="num" data-label="r (95% CI)">0.50 (0.17 to 0.73)</td>
+<td class="num" data-label="R²">0.25</td>
+<td class="num" data-label="Wins per $10M (95% CI)">1.31 (0.44 to 2.18)</td>
+<td data-label="Significant at 5%?">Yes</td>
 </tr>
 <tr>
-<td>2022</td>
-<td class="num">0.63 (0.35 to 0.81)</td>
-<td class="num">0.40</td>
-<td class="num">1.50 (0.79 to 2.21)</td>
-<td>Yes</td>
+<td data-label="Season">2022</td>
+<td class="num" data-label="r (95% CI)">0.63 (0.35 to 0.81)</td>
+<td class="num" data-label="R²">0.40</td>
+<td class="num" data-label="Wins per $10M (95% CI)">1.50 (0.79 to 2.21)</td>
+<td data-label="Significant at 5%?">Yes</td>
 </tr>
 <tr>
-<td>2023</td>
-<td class="num">0.22 (−0.16 to 0.54)</td>
-<td class="num">0.05</td>
-<td class="num">0.40 (−0.30 to 1.11)</td>
-<td>No</td>
+<td data-label="Season">2023</td>
+<td class="num" data-label="r (95% CI)">0.22 (−0.16 to 0.54)</td>
+<td class="num" data-label="R²">0.05</td>
+<td class="num" data-label="Wins per $10M (95% CI)">0.40 (−0.30 to 1.11)</td>
+<td data-label="Significant at 5%?">No</td>
 </tr>
 <tr>
-<td>2024</td>
-<td class="num">0.47 (0.13 to 0.71)</td>
-<td class="num">0.22</td>
-<td class="num">0.80 (0.21 to 1.38)</td>
-<td>Yes</td>
+<td data-label="Season">2024</td>
+<td class="num" data-label="r (95% CI)">0.47 (0.13 to 0.71)</td>
+<td class="num" data-label="R²">0.22</td>
+<td class="num" data-label="Wins per $10M (95% CI)">0.80 (0.21 to 1.38)</td>
+<td data-label="Significant at 5%?">Yes</td>
 </tr>
 <tr>
-<td>2025</td>
-<td class="num">0.54 (0.23 to 0.76)</td>
-<td class="num">0.30</td>
-<td class="num">0.78 (0.32 to 1.25)</td>
-<td>Yes</td>
+<td data-label="Season">2025</td>
+<td class="num" data-label="r (95% CI)">0.54 (0.23 to 0.76)</td>
+<td class="num" data-label="R²">0.30</td>
+<td class="num" data-label="Wins per $10M (95% CI)">0.78 (0.32 to 1.25)</td>
+<td data-label="Significant at 5%?">Yes</td>
 </tr>
 <tr>
-<td>2026</td>
-<td class="num">0.30 (−0.07 to 0.59)</td>
-<td class="num">0.09</td>
-<td class="num">0.38 (−0.09 to 0.84)</td>
-<td>No</td>
+<td data-label="Season">2026</td>
+<td class="num" data-label="r (95% CI)">0.30 (−0.07 to 0.59)</td>
+<td class="num" data-label="R²">0.09</td>
+<td class="num" data-label="Wins per $10M (95% CI)">0.38 (−0.09 to 0.84)</td>
+<td data-label="Significant at 5%?">No</td>
 </tr>
 <tr>
-<td>Pooled (relative payroll, n = 180)</td>
-<td class="num">0.44 (0.32 to 0.55)</td>
-<td class="num">0.20</td>
-<td class="num">1.51 per +10% of league average (1.06 to 1.96)</td>
-<td>Yes</td>
+<td data-label="Season">Pooled (relative payroll, n = 180)</td>
+<td class="num" data-label="r (95% CI)">0.44 (0.32 to 0.55)</td>
+<td class="num" data-label="R²">0.20</td>
+<td class="num" data-label="Wins per $10M (95% CI)">1.51 per +10% of league average (1.06 to 1.96)</td>
+<td data-label="Significant at 5%?">Yes</td>
 </tr>
 </tbody>
 </table></div></div>
 <p>These use luxury-tax payroll, which includes in-season moves, so they run a little higher than the opening-day results in finding 1.</p>
 <h3 id="statistical-reliability">Statistical reliability</h3>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/10_statistical_reliability.sql" rel="noopener" target="_blank"><code>sql/analysis/10_statistical_reliability.sql</code></a> adds Fisher-z confidence intervals for each correlation, t-tests, and 95% intervals for each slope. It also turns each slope into the expected wins from closing the Cardinals' $73M gap.</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 8</span> Statistical reliability</p><div aria-label="Table 8" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 8</span> Statistical reliability</p><div aria-label="Table 8" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Model</th>
@@ -556,34 +567,34 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>2026 season only</td>
-<td class="num">30</td>
-<td class="num">0.30 (−0.07 to 0.59)</td>
-<td class="num">2.7 (−0.7 to 6.2)</td>
+<td data-label="Model">2026 season only</td>
+<td class="num" data-label="n">30</td>
+<td class="num" data-label="r (95% CI)">0.30 (−0.07 to 0.59)</td>
+<td class="num" data-label="Wins from +$73M (95% CI)">2.7 (−0.7 to 6.2)</td>
 </tr>
 <tr>
-<td>Pooled club-seasons</td>
-<td class="num">180</td>
-<td class="num">0.44 (0.32 to 0.55)</td>
-<td class="num">5.3 (3.7 to 6.8)</td>
+<td data-label="Model">Pooled club-seasons</td>
+<td class="num" data-label="n">180</td>
+<td class="num" data-label="r (95% CI)">0.44 (0.32 to 0.55)</td>
+<td class="num" data-label="Wins from +$73M (95% CI)">5.3 (3.7 to 6.8)</td>
 </tr>
 <tr>
-<td>Between clubs (six-season averages)</td>
-<td class="num">30</td>
-<td class="num">0.57 (0.26 to 0.77)</td>
-<td class="num">5.4 (2.4 to 8.4)</td>
+<td data-label="Model">Between clubs (six-season averages)</td>
+<td class="num" data-label="n">30</td>
+<td class="num" data-label="r (95% CI)">0.57 (0.26 to 0.77)</td>
+<td class="num" data-label="Wins from +$73M (95% CI)">5.4 (2.4 to 8.4)</td>
 </tr>
 <tr>
-<td>Within clubs (each club vs its own average)</td>
-<td class="num">180 (df 149)</td>
-<td class="num">0.23 (0.09 to 0.37)</td>
-<td class="num">4.8 (1.6 to 8.0)</td>
+<td data-label="Model">Within clubs (each club vs its own average)</td>
+<td class="num" data-label="n">180 (df 149)</td>
+<td class="num" data-label="r (95% CI)">0.23 (0.09 to 0.37)</td>
+<td class="num" data-label="Wins from +$73M (95% CI)">4.8 (1.6 to 8.0)</td>
 </tr>
 </tbody>
 </table></div></div>
 <p>The pooled rows are not independent, since each club appears six times. The between-club and within-club models address that. Both stay positive and significant. The within-club model is the most useful for a single club's decision: when a club spends more than its own norm, it wins more, though by less than the cross-club comparison suggests. Single seasons of 30 clubs are too noisy to rely on alone.</p>
 <h3 id="4-the-edge-is-concentrated-in-the-top-quartile-2021-2026">4. The edge is concentrated in the top quartile (2021-2026)</h3>
-<div class="table-block"><p class="table-caption"><span class="label">Table 9</span> The edge is concentrated in the top quartile (2021-2026)</p><div aria-label="Table 9" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 9</span> The edge is concentrated in the top quartile (2021-2026)</p><div aria-label="Table 9" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Payroll quartile</th>
@@ -596,43 +607,43 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>1 (top 8)</td>
-<td class="num">$278.0M</td>
-<td class="num">89.5</td>
-<td class="num">68.8%</td>
-<td class="num">3</td>
-<td class="num">0</td>
+<td data-label="Payroll quartile">1 (top 8)</td>
+<td class="num" data-label="Avg payroll">$278.0M</td>
+<td class="num" data-label="Avg wins">89.5</td>
+<td class="num" data-label="Postseason rate">68.8%</td>
+<td class="num" data-label="Titles">3</td>
+<td class="num" data-label="&lt;70-win seasons">0</td>
 </tr>
 <tr>
-<td>2</td>
-<td class="num">$205.5M</td>
-<td class="num">80.4</td>
-<td class="num">29.2%</td>
-<td class="num">2</td>
-<td class="num">7</td>
+<td data-label="Payroll quartile">2</td>
+<td class="num" data-label="Avg payroll">$205.5M</td>
+<td class="num" data-label="Avg wins">80.4</td>
+<td class="num" data-label="Postseason rate">29.2%</td>
+<td class="num" data-label="Titles">2</td>
+<td class="num" data-label="&lt;70-win seasons">7</td>
 </tr>
 <tr>
-<td>3</td>
-<td class="num">$147.6M</td>
-<td class="num">76.4</td>
-<td class="num">31.0%</td>
-<td class="num">1</td>
-<td class="num">12</td>
+<td data-label="Payroll quartile">3</td>
+<td class="num" data-label="Avg payroll">$147.6M</td>
+<td class="num" data-label="Avg wins">76.4</td>
+<td class="num" data-label="Postseason rate">31.0%</td>
+<td class="num" data-label="Titles">1</td>
+<td class="num" data-label="&lt;70-win seasons">12</td>
 </tr>
 <tr>
-<td>4 (bottom 7)</td>
-<td class="num">$103.3M</td>
-<td class="num">76.5</td>
-<td class="num">23.8%</td>
-<td class="num">0</td>
-<td class="num">13</td>
+<td data-label="Payroll quartile">4 (bottom 7)</td>
+<td class="num" data-label="Avg payroll">$103.3M</td>
+<td class="num" data-label="Avg wins">76.5</td>
+<td class="num" data-label="Postseason rate">23.8%</td>
+<td class="num" data-label="Titles">0</td>
+<td class="num" data-label="&lt;70-win seasons">13</td>
 </tr>
 </tbody>
 </table></div></div>
 <p>Below the top quartile, more payroll barely moves average wins. Lower payroll does sharply raise the risk of a very bad season.</p>
 <h3 id="5-parity-improved-as-payroll-inequality-grew">5. Parity improved as payroll inequality grew</h3>
 <figure id="figure-3"><figcaption><span class="label">Figure 3</span> On-field parity and the payroll gap, 2021-2026</figcaption><img alt="On-field parity and the payroll gap, 2021-2026" loading="lazy" src="img/balance_vs_payroll_spread.svg" width="960"/><p class="source">Source: Spotrac (luxury-tax payroll); MLB Stats API. Labels show each season's World Series champion.</p></figure>
-<div class="table-block"><p class="table-caption"><span class="label">Table 10</span> Parity improved as payroll inequality grew</p><div aria-label="Table 10" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 10</span> Parity improved as payroll inequality grew</p><div aria-label="Table 10" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Season</th>
@@ -644,52 +655,52 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>2021</td>
-<td class="num">2.24</td>
-<td class="num">0.205</td>
-<td class="num">4.62</td>
-<td>ATL (13)</td>
+<td data-label="Season">2021</td>
+<td class="num" data-label="Noll-Scully">2.24</td>
+<td class="num" data-label="Payroll Gini">0.205</td>
+<td class="num" data-label="Top/bottom ratio">4.62</td>
+<td data-label="Champion (payroll rank)">ATL (13)</td>
 </tr>
 <tr>
-<td>2022</td>
-<td class="num">2.27</td>
-<td class="num">0.200</td>
-<td class="num">4.59</td>
-<td>HOU (9)</td>
+<td data-label="Season">2022</td>
+<td class="num" data-label="Noll-Scully">2.27</td>
+<td class="num" data-label="Payroll Gini">0.200</td>
+<td class="num" data-label="Top/bottom ratio">4.59</td>
+<td data-label="Champion (payroll rank)">HOU (9)</td>
 </tr>
 <tr>
-<td>2023</td>
-<td class="num">2.03</td>
-<td class="num">0.202</td>
-<td class="num">4.58</td>
-<td>TEX (8)</td>
+<td data-label="Season">2023</td>
+<td class="num" data-label="Noll-Scully">2.03</td>
+<td class="num" data-label="Payroll Gini">0.202</td>
+<td class="num" data-label="Top/bottom ratio">4.58</td>
+<td data-label="Champion (payroll rank)">TEX (8)</td>
 </tr>
 <tr>
-<td>2024</td>
-<td class="num">1.93</td>
-<td class="num">0.206</td>
-<td class="num">4.21</td>
-<td>LAD (1)</td>
+<td data-label="Season">2024</td>
+<td class="num" data-label="Noll-Scully">1.93</td>
+<td class="num" data-label="Payroll Gini">0.206</td>
+<td class="num" data-label="Top/bottom ratio">4.21</td>
+<td data-label="Champion (payroll rank)">LAD (1)</td>
 </tr>
 <tr>
-<td>2025</td>
-<td class="num">1.81</td>
-<td class="num">0.221</td>
-<td class="num">4.80</td>
-<td>LAD (1)</td>
+<td data-label="Season">2025</td>
+<td class="num" data-label="Noll-Scully">1.81</td>
+<td class="num" data-label="Payroll Gini">0.221</td>
+<td class="num" data-label="Top/bottom ratio">4.80</td>
+<td data-label="Champion (payroll rank)">LAD (1)</td>
 </tr>
 <tr>
-<td>2026</td>
-<td class="num">1.70</td>
-<td class="num">0.229</td>
-<td class="num">5.13</td>
-<td>MIL (19)</td>
+<td data-label="Season">2026</td>
+<td class="num" data-label="Noll-Scully">1.70</td>
+<td class="num" data-label="Payroll Gini">0.229</td>
+<td class="num" data-label="Top/bottom ratio">5.13</td>
+<td data-label="Champion (payroll rank)">MIL (19)</td>
 </tr>
 </tbody>
 </table></div></div>
 <h3 id="6-what-the-floor-means-for-each-club-2026-cbt-payroll-basis">6. What the floor means for each club (2026 CBT payroll basis)</h3>
 <figure id="figure-4"><figcaption><span class="label">Figure 4</span> 2026 luxury-tax payroll by club against the proposed floor and cap</figcaption><img alt="2026 luxury-tax payroll by club against the proposed floor and cap" loading="lazy" src="img/floor_cap_by_club.svg" width="960"/><p class="source">Source: Spotrac 2026 luxury-tax payroll; proposal terms from AP and MLB.com. Orange: below the proposed floor. Blue: above the proposed cap. Shaded band: between the two.</p></figure>
-<div class="table-block"><p class="table-caption"><span class="label">Table 11</span> What the floor means for each club (2026 CBT payroll basis)</p><div aria-label="Table 11" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 11</span> What the floor means for each club (2026 CBT payroll basis)</p><div aria-label="Table 11" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Club</th>
@@ -702,100 +713,100 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Miami</td>
-<td class="num">$84.4M</td>
-<td class="num">80</td>
-<td class="num">+$95.8M</td>
-<td class="num">114%</td>
-<td class="num">+$77.8M</td>
+<td data-label="Club">Miami</td>
+<td class="num" data-label="2026 payroll">$84.4M</td>
+<td class="num" data-label="2026 wins">80</td>
+<td class="num" data-label="To floor">+$95.8M</td>
+<td class="num" data-label="% raise">114%</td>
+<td class="num" data-label="To 90% minimum">+$77.8M</td>
 </tr>
 <tr>
-<td>Cleveland*</td>
-<td class="num">$91.0M</td>
-<td class="num">85</td>
-<td class="num">+$89.2M</td>
-<td class="num">98%</td>
-<td class="num">+$71.2M</td>
+<td data-label="Club">Cleveland*</td>
+<td class="num" data-label="2026 payroll">$91.0M</td>
+<td class="num" data-label="2026 wins">85</td>
+<td class="num" data-label="To floor">+$89.2M</td>
+<td class="num" data-label="% raise">98%</td>
+<td class="num" data-label="To 90% minimum">+$71.2M</td>
 </tr>
 <tr>
-<td><strong>St. Louis</strong></td>
-<td class="num"><strong>$107.2M</strong></td>
-<td class="num"><strong>77</strong></td>
-<td class="num"><strong>+$73.0M</strong></td>
-<td class="num"><strong>68%</strong></td>
-<td class="num"><strong>+$55.0M</strong></td>
+<td data-label="Club"><strong>St. Louis</strong></td>
+<td class="num" data-label="2026 payroll"><strong>$107.2M</strong></td>
+<td class="num" data-label="2026 wins"><strong>77</strong></td>
+<td class="num" data-label="To floor"><strong>+$73.0M</strong></td>
+<td class="num" data-label="% raise"><strong>68%</strong></td>
+<td class="num" data-label="To 90% minimum"><strong>+$55.0M</strong></td>
 </tr>
 <tr>
-<td>Tampa Bay*</td>
-<td class="num">$113.2M</td>
-<td class="num">98</td>
-<td class="num">+$67.0M</td>
-<td class="num">59%</td>
-<td class="num">+$49.0M</td>
+<td data-label="Club">Tampa Bay*</td>
+<td class="num" data-label="2026 payroll">$113.2M</td>
+<td class="num" data-label="2026 wins">98</td>
+<td class="num" data-label="To floor">+$67.0M</td>
+<td class="num" data-label="% raise">59%</td>
+<td class="num" data-label="To 90% minimum">+$49.0M</td>
 </tr>
 <tr>
-<td>Chicago White Sox*</td>
-<td class="num">$117.6M</td>
-<td class="num">84</td>
-<td class="num">+$62.6M</td>
-<td class="num">53%</td>
-<td class="num">+$44.6M</td>
+<td data-label="Club">Chicago White Sox*</td>
+<td class="num" data-label="2026 payroll">$117.6M</td>
+<td class="num" data-label="2026 wins">84</td>
+<td class="num" data-label="To floor">+$62.6M</td>
+<td class="num" data-label="% raise">53%</td>
+<td class="num" data-label="To 90% minimum">+$44.6M</td>
 </tr>
 <tr>
-<td>Washington</td>
-<td class="num">$123.2M</td>
-<td class="num">77</td>
-<td class="num">+$57.0M</td>
-<td class="num">46%</td>
-<td class="num">+$39.0M</td>
+<td data-label="Club">Washington</td>
+<td class="num" data-label="2026 payroll">$123.2M</td>
+<td class="num" data-label="2026 wins">77</td>
+<td class="num" data-label="To floor">+$57.0M</td>
+<td class="num" data-label="% raise">46%</td>
+<td class="num" data-label="To 90% minimum">+$39.0M</td>
 </tr>
 <tr>
-<td>Minnesota</td>
-<td class="num">$137.9M</td>
-<td class="num">77</td>
-<td class="num">+$42.3M</td>
-<td class="num">31%</td>
-<td class="num">+$24.3M</td>
+<td data-label="Club">Minnesota</td>
+<td class="num" data-label="2026 payroll">$137.9M</td>
+<td class="num" data-label="2026 wins">77</td>
+<td class="num" data-label="To floor">+$42.3M</td>
+<td class="num" data-label="% raise">31%</td>
+<td class="num" data-label="To 90% minimum">+$24.3M</td>
 </tr>
 <tr>
-<td>Colorado</td>
-<td class="num">$138.4M</td>
-<td class="num">58</td>
-<td class="num">+$41.8M</td>
-<td class="num">30%</td>
-<td class="num">+$23.8M</td>
+<td data-label="Club">Colorado</td>
+<td class="num" data-label="2026 payroll">$138.4M</td>
+<td class="num" data-label="2026 wins">58</td>
+<td class="num" data-label="To floor">+$41.8M</td>
+<td class="num" data-label="% raise">30%</td>
+<td class="num" data-label="To 90% minimum">+$23.8M</td>
 </tr>
 <tr>
-<td>Pittsburgh</td>
-<td class="num">$139.3M</td>
-<td class="num">82</td>
-<td class="num">+$40.9M</td>
-<td class="num">29%</td>
-<td class="num">+$22.9M</td>
+<td data-label="Club">Pittsburgh</td>
+<td class="num" data-label="2026 payroll">$139.3M</td>
+<td class="num" data-label="2026 wins">82</td>
+<td class="num" data-label="To floor">+$40.9M</td>
+<td class="num" data-label="% raise">29%</td>
+<td class="num" data-label="To 90% minimum">+$22.9M</td>
 </tr>
 <tr>
-<td>Athletics</td>
-<td class="num">$144.6M</td>
-<td class="num">64</td>
-<td class="num">+$35.6M</td>
-<td class="num">25%</td>
-<td class="num">+$17.5M</td>
+<td data-label="Club">Athletics</td>
+<td class="num" data-label="2026 payroll">$144.6M</td>
+<td class="num" data-label="2026 wins">64</td>
+<td class="num" data-label="To floor">+$35.6M</td>
+<td class="num" data-label="% raise">25%</td>
+<td class="num" data-label="To 90% minimum">+$17.5M</td>
 </tr>
 <tr>
-<td>Cincinnati</td>
-<td class="num">$149.9M</td>
-<td class="num">75</td>
-<td class="num">+$30.3M</td>
-<td class="num">20%</td>
-<td class="num">+$12.2M</td>
+<td data-label="Club">Cincinnati</td>
+<td class="num" data-label="2026 payroll">$149.9M</td>
+<td class="num" data-label="2026 wins">75</td>
+<td class="num" data-label="To floor">+$30.3M</td>
+<td class="num" data-label="% raise">20%</td>
+<td class="num" data-label="To 90% minimum">+$12.2M</td>
 </tr>
 <tr>
-<td>Milwaukee*</td>
-<td class="num">$153.9M</td>
-<td class="num">103</td>
-<td class="num">+$26.3M</td>
-<td class="num">17%</td>
-<td class="num">+$8.3M</td>
+<td data-label="Club">Milwaukee*</td>
+<td class="num" data-label="2026 payroll">$153.9M</td>
+<td class="num" data-label="2026 wins">103</td>
+<td class="num" data-label="To floor">+$26.3M</td>
+<td class="num" data-label="% raise">17%</td>
+<td class="num" data-label="To 90% minimum">+$8.3M</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -807,7 +818,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/16_spending_concentration.sql" rel="noopener" target="_blank"><code>sql/analysis/16_spending_concentration.sql</code></a> measures how league opening-day payroll is shared out. In 2026, the five biggest payrolls spent 29.3% of the total, the highest of the 21 seasons, and the Herfindahl index reached 399 (an equal split is 333). The low point was 2018 (24.2%, HHI 363). The top-to-bottom ratio was higher in 2006 (12.98x) because the lowest payrolls were then much lower, but money at the top is now more concentrated than at any point since 2006.</p>
 <h3 id="9-spending-versus-revenue-2025">9. Spending versus revenue (2025)</h3>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/15_payroll_vs_revenue_2025.sql" rel="noopener" target="_blank"><code>sql/analysis/15_payroll_vs_revenue_2025.sql</code></a> divides 2025 luxury-tax payroll by Forbes-estimated revenue. Forbes revenue is net of revenue sharing and stadium debt and excludes playoff revenue (<a href="https://www.forbes.com/sites/justinteitelbaum/2026/03/20/baseballs-most-valuable-teams-2026/" rel="noopener" target="_blank">Forbes</a>). These are estimates, not audited figures.</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 12</span> Spending versus revenue (2025)</p><div aria-label="Table 12" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 12</span> Spending versus revenue (2025)</p><div aria-label="Table 12" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Club</th>
@@ -820,60 +831,60 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Miami</td>
-<td class="num">$86.9M</td>
-<td class="num">$320M</td>
-<td class="num">27.2%</td>
-<td class="num">+$53M</td>
-<td class="num">56.3%</td>
+<td data-label="Club">Miami</td>
+<td class="num" data-label="2025 payroll">$86.9M</td>
+<td class="num" data-label="Revenue">$320M</td>
+<td class="num" data-label="Payroll share">27.2%</td>
+<td class="num" data-label="Operating income">+$53M</td>
+<td class="num" data-label="Proposed floor as share of revenue">56.3%</td>
 </tr>
 <tr>
-<td>Pittsburgh</td>
-<td class="num">$108.6M</td>
-<td class="num">$330M</td>
-<td class="num">32.9%</td>
-<td class="num">+$48M</td>
-<td class="num">54.6%</td>
+<td data-label="Club">Pittsburgh</td>
+<td class="num" data-label="2025 payroll">$108.6M</td>
+<td class="num" data-label="Revenue">$330M</td>
+<td class="num" data-label="Payroll share">32.9%</td>
+<td class="num" data-label="Operating income">+$48M</td>
+<td class="num" data-label="Proposed floor as share of revenue">54.6%</td>
 </tr>
 <tr>
-<td>Tampa Bay</td>
-<td class="num">$103.4M</td>
-<td class="num">$290M</td>
-<td class="num">35.7%</td>
-<td class="num">+$31M</td>
-<td class="num">62.1%</td>
+<td data-label="Club">Tampa Bay</td>
+<td class="num" data-label="2025 payroll">$103.4M</td>
+<td class="num" data-label="Revenue">$290M</td>
+<td class="num" data-label="Payroll share">35.7%</td>
+<td class="num" data-label="Operating income">+$31M</td>
+<td class="num" data-label="Proposed floor as share of revenue">62.1%</td>
 </tr>
 <tr>
-<td>Athletics</td>
-<td class="num">$118.1M</td>
-<td class="num">$320M</td>
-<td class="num">36.9%</td>
-<td class="num">+$45M</td>
-<td class="num">56.3%</td>
+<td data-label="Club">Athletics</td>
+<td class="num" data-label="2025 payroll">$118.1M</td>
+<td class="num" data-label="Revenue">$320M</td>
+<td class="num" data-label="Payroll share">36.9%</td>
+<td class="num" data-label="Operating income">+$45M</td>
+<td class="num" data-label="Proposed floor as share of revenue">56.3%</td>
 </tr>
 <tr>
-<td>Cleveland</td>
-<td class="num">$128.2M</td>
-<td class="num">$337M</td>
-<td class="num">38.0%</td>
-<td class="num">+$53M</td>
-<td class="num">53.5%</td>
+<td data-label="Club">Cleveland</td>
+<td class="num" data-label="2025 payroll">$128.2M</td>
+<td class="num" data-label="Revenue">$337M</td>
+<td class="num" data-label="Payroll share">38.0%</td>
+<td class="num" data-label="Operating income">+$53M</td>
+<td class="num" data-label="Proposed floor as share of revenue">53.5%</td>
 </tr>
 <tr>
-<td><strong>St. Louis</strong></td>
-<td class="num"></td>
-<td class="num"></td>
-<td class="num"><strong>43.9%</strong> (10th lowest)</td>
-<td class="num"></td>
-<td class="num"><strong>51.5%</strong></td>
+<td data-label="Club"><strong>St. Louis</strong></td>
+<td class="num" data-label="2025 payroll"></td>
+<td class="num" data-label="Revenue"></td>
+<td class="num" data-label="Payroll share"><strong>43.9%</strong> (10th lowest)</td>
+<td class="num" data-label="Operating income"></td>
+<td class="num" data-label="Proposed floor as share of revenue"><strong>51.5%</strong></td>
 </tr>
 <tr>
-<td>MLB overall</td>
-<td class="num"></td>
-<td class="num"></td>
-<td class="num">49.1%</td>
-<td class="num"></td>
-<td class="num"></td>
+<td data-label="Club">MLB overall</td>
+<td class="num" data-label="2025 payroll"></td>
+<td class="num" data-label="Revenue"></td>
+<td class="num" data-label="Payroll share">49.1%</td>
+<td class="num" data-label="Operating income"></td>
+<td class="num" data-label="Proposed floor as share of revenue"></td>
 </tr>
 </tbody>
 </table></div></div>
@@ -881,7 +892,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <h3 id="10-deferred-salary-and-contract-risk">10. Deferred salary and contract risk</h3>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/11_deferred_and_long_contract_risk.sql" rel="noopener" target="_blank"><code>sql/analysis/11_deferred_and_long_contract_risk.sql</code></a> reads a sourced reference table of 11 notable contracts (<a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/data/reference/notable_contracts.csv" rel="noopener" target="_blank"><code>data/reference/notable_contracts.csv</code></a>).</p>
 <p>Deferred salary moves cash into the future. Luxury-tax payroll counts those deferrals at present value, discounted at the federal mid-term rate (<a href="https://apnews.com/article/ohtani-dodgers-deferred-27aa3212bac2c454d4ef814d7fea0291" rel="noopener" target="_blank">AP</a>). Because the proposed cap and floor are measured on the same luxury-tax payroll, deferrals change how much a club can fit under the cap.</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 13</span> Deferred salary on the largest contracts</p><div aria-label="Table 13" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 13</span> Deferred salary on the largest contracts</p><div aria-label="Table 13" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Player</th>
@@ -895,85 +906,85 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Shohei Ohtani</td>
-<td>LAD</td>
-<td class="num">10 yrs, $700M</td>
-<td class="num">$680M</td>
-<td class="num">97%</td>
-<td class="num">2043</td>
-<td class="num">10</td>
+<td data-label="Player">Shohei Ohtani</td>
+<td data-label="Club">LAD</td>
+<td class="num" data-label="Contract">10 yrs, $700M</td>
+<td class="num" data-label="Deferred">$680M</td>
+<td class="num" data-label="Share deferred">97%</td>
+<td class="num" data-label="Paid through">2043</td>
+<td class="num" data-label="Years paid after last season">10</td>
 </tr>
 <tr>
-<td>Mookie Betts</td>
-<td>LAD</td>
-<td class="num">12 yrs, $365M</td>
-<td class="num">$115M</td>
-<td class="num">32%</td>
-<td class="num">2044</td>
-<td class="num">12</td>
+<td data-label="Player">Mookie Betts</td>
+<td data-label="Club">LAD</td>
+<td class="num" data-label="Contract">12 yrs, $365M</td>
+<td class="num" data-label="Deferred">$115M</td>
+<td class="num" data-label="Share deferred">32%</td>
+<td class="num" data-label="Paid through">2044</td>
+<td class="num" data-label="Years paid after last season">12</td>
 </tr>
 <tr>
-<td>Freddie Freeman</td>
-<td>LAD</td>
-<td class="num">6 yrs, $162M</td>
-<td class="num">$57M</td>
-<td class="num">35%</td>
-<td class="num">2040</td>
-<td class="num">13</td>
+<td data-label="Player">Freddie Freeman</td>
+<td data-label="Club">LAD</td>
+<td class="num" data-label="Contract">6 yrs, $162M</td>
+<td class="num" data-label="Deferred">$57M</td>
+<td class="num" data-label="Share deferred">35%</td>
+<td class="num" data-label="Paid through">2040</td>
+<td class="num" data-label="Years paid after last season">13</td>
 </tr>
 <tr>
-<td>Blake Snell</td>
-<td>LAD</td>
-<td class="num">5 yrs, $182M</td>
-<td class="num">$66M</td>
-<td class="num">36%</td>
-<td class="num">—</td>
-<td class="num">—</td>
+<td data-label="Player">Blake Snell</td>
+<td data-label="Club">LAD</td>
+<td class="num" data-label="Contract">5 yrs, $182M</td>
+<td class="num" data-label="Deferred">$66M</td>
+<td class="num" data-label="Share deferred">36%</td>
+<td class="num" data-label="Paid through">—</td>
+<td class="num" data-label="Years paid after last season">—</td>
 </tr>
 <tr>
-<td>Tarik Skubal</td>
-<td>NYM</td>
-<td class="num">9 yrs, $450M</td>
-<td class="num">$30M</td>
-<td class="num">7%</td>
-<td class="num">2046</td>
-<td class="num">11</td>
+<td data-label="Player">Tarik Skubal</td>
+<td data-label="Club">NYM</td>
+<td class="num" data-label="Contract">9 yrs, $450M</td>
+<td class="num" data-label="Deferred">$30M</td>
+<td class="num" data-label="Share deferred">7%</td>
+<td class="num" data-label="Paid through">2046</td>
+<td class="num" data-label="Years paid after last season">11</td>
 </tr>
 <tr>
-<td>Seiya Suzuki</td>
-<td>SD</td>
-<td class="num">5 yrs, $110M</td>
-<td class="num">$21M</td>
-<td class="num">19%</td>
-<td class="num">2050</td>
-<td class="num">19</td>
+<td data-label="Player">Seiya Suzuki</td>
+<td data-label="Club">SD</td>
+<td class="num" data-label="Contract">5 yrs, $110M</td>
+<td class="num" data-label="Deferred">$21M</td>
+<td class="num" data-label="Share deferred">19%</td>
+<td class="num" data-label="Paid through">2050</td>
+<td class="num" data-label="Years paid after last season">19</td>
 </tr>
 <tr>
-<td>Stephen Strasburg</td>
-<td>WSH</td>
-<td class="num">7 yrs, $245M</td>
-<td class="num">$80M</td>
-<td class="num">33%</td>
-<td class="num">2029</td>
-<td class="num">3</td>
+<td data-label="Player">Stephen Strasburg</td>
+<td data-label="Club">WSH</td>
+<td class="num" data-label="Contract">7 yrs, $245M</td>
+<td class="num" data-label="Deferred">$80M</td>
+<td class="num" data-label="Share deferred">33%</td>
+<td class="num" data-label="Paid through">2029</td>
+<td class="num" data-label="Years paid after last season">3</td>
 </tr>
 <tr>
-<td>Chris Davis</td>
-<td>BAL</td>
-<td class="num">7 yrs, $161M</td>
-<td class="num">$42M</td>
-<td class="num">26%</td>
-<td class="num">2037</td>
-<td class="num">15</td>
+<td data-label="Player">Chris Davis</td>
+<td data-label="Club">BAL</td>
+<td class="num" data-label="Contract">7 yrs, $161M</td>
+<td class="num" data-label="Deferred">$42M</td>
+<td class="num" data-label="Share deferred">26%</td>
+<td class="num" data-label="Paid through">2037</td>
+<td class="num" data-label="Years paid after last season">15</td>
 </tr>
 <tr>
-<td>Bobby Bonilla</td>
-<td>NYM</td>
-<td class="num">$5.9M owed in 2000</td>
-<td class="num">$5.9M at 8%</td>
-<td class="num">100%</td>
-<td class="num">2035</td>
-<td class="num">35</td>
+<td data-label="Player">Bobby Bonilla</td>
+<td data-label="Club">NYM</td>
+<td class="num" data-label="Contract">$5.9M owed in 2000</td>
+<td class="num" data-label="Deferred">$5.9M at 8%</td>
+<td class="num" data-label="Share deferred">100%</td>
+<td class="num" data-label="Paid through">2035</td>
+<td class="num" data-label="Years paid after last season">35</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -994,7 +1005,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p>What this means for a floor club: inference from the proposal terms, not a published MLB rule. A deferral lowers the luxury-tax value of a contract, so it adds less toward the floor in the contract years. Payments made after a contract ends, such as Washington's Strasburg payments, use cash but do not appear in a luxury-tax payroll at all. A floor club gets the most floor credit per real dollar from shorter, non-deferred deals.</p>
 <h4 id="contract-outcomes-beyond-war">Contract outcomes beyond WAR</h4>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/19_contract_outcomes_multi_stat.sql" rel="noopener" target="_blank"><code>sql/analysis/19_contract_outcomes_multi_stat.sql</code></a> joins each deal to Baseball-Reference player seasons and prices the WAR at FanGraphs' free-agent market rate for that season ($10.62M per WAR in 2026). 2020 salary and value are prorated at 60/162.</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 14</span> Contract outcomes beyond WAR</p><div aria-label="Table 14" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 14</span> Contract outcomes beyond WAR</p><div aria-label="Table 14" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Player</th>
@@ -1008,76 +1019,76 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Mookie Betts (LAD)</td>
-<td class="num">6</td>
-<td>OPS+ 132</td>
-<td class="num">32.7</td>
-<td class="num">$182.5M</td>
-<td class="num">$5.6M</td>
-<td class="num">+$164.8M</td>
+<td data-label="Player">Mookie Betts (LAD)</td>
+<td class="num" data-label="Seasons">6</td>
+<td data-label="Production">OPS+ 132</td>
+<td class="num" data-label="bWAR">32.7</td>
+<td class="num" data-label="Salary paid">$182.5M</td>
+<td class="num" data-label="Cost per bWAR">$5.6M</td>
+<td class="num" data-label="Value vs cost">+$164.8M</td>
 </tr>
 <tr>
-<td>Freddie Freeman (LAD)</td>
-<td class="num">5</td>
-<td>OPS+ 144</td>
-<td class="num">23.7</td>
-<td class="num">$135.0M</td>
-<td class="num">$5.7M</td>
-<td class="num">+$116.7M</td>
+<td data-label="Player">Freddie Freeman (LAD)</td>
+<td class="num" data-label="Seasons">5</td>
+<td data-label="Production">OPS+ 144</td>
+<td class="num" data-label="bWAR">23.7</td>
+<td class="num" data-label="Salary paid">$135.0M</td>
+<td class="num" data-label="Cost per bWAR">$5.7M</td>
+<td class="num" data-label="Value vs cost">+$116.7M</td>
 </tr>
 <tr>
-<td>Shohei Ohtani (LAD)</td>
-<td class="num">3</td>
-<td>OPS+ 171; 28 starts, ERA+ 204</td>
-<td class="num">23.1</td>
-<td class="num">$210.0M*</td>
-<td class="num">$9.1M*</td>
-<td class="num">+$35.3M*</td>
+<td data-label="Player">Shohei Ohtani (LAD)</td>
+<td class="num" data-label="Seasons">3</td>
+<td data-label="Production">OPS+ 171; 28 starts, ERA+ 204</td>
+<td class="num" data-label="bWAR">23.1</td>
+<td class="num" data-label="Salary paid">$210.0M*</td>
+<td class="num" data-label="Cost per bWAR">$9.1M*</td>
+<td class="num" data-label="Value vs cost">+$35.3M*</td>
 </tr>
 <tr>
-<td>Blake Snell (LAD)</td>
-<td class="num">2</td>
-<td>20 starts, ERA+ 196</td>
-<td class="num">3.1</td>
-<td class="num">$72.8M</td>
-<td class="num">$23.5M</td>
-<td class="num">-$39.9M</td>
+<td data-label="Player">Blake Snell (LAD)</td>
+<td class="num" data-label="Seasons">2</td>
+<td data-label="Production">20 starts, ERA+ 196</td>
+<td class="num" data-label="bWAR">3.1</td>
+<td class="num" data-label="Salary paid">$72.8M</td>
+<td class="num" data-label="Cost per bWAR">$23.5M</td>
+<td class="num" data-label="Value vs cost">-$39.9M</td>
 </tr>
 <tr>
-<td>Albert Pujols (LAA)</td>
-<td class="num">10</td>
-<td>OPS+ 108</td>
-<td class="num">12.6</td>
-<td class="num">$224.9M</td>
-<td class="num">$17.8M</td>
-<td class="num">-$91.1M</td>
+<td data-label="Player">Albert Pujols (LAA)</td>
+<td class="num" data-label="Seasons">10</td>
+<td data-label="Production">OPS+ 108</td>
+<td class="num" data-label="bWAR">12.6</td>
+<td class="num" data-label="Salary paid">$224.9M</td>
+<td class="num" data-label="Cost per bWAR">$17.8M</td>
+<td class="num" data-label="Value vs cost">-$91.1M</td>
 </tr>
 <tr>
-<td>Chris Davis (BAL)</td>
-<td class="num">7</td>
-<td>OPS+ 80</td>
-<td class="num">-2.8</td>
-<td class="num">$146.5M</td>
-<td class="num">n/a</td>
-<td class="num">-$176.3M</td>
+<td data-label="Player">Chris Davis (BAL)</td>
+<td class="num" data-label="Seasons">7</td>
+<td data-label="Production">OPS+ 80</td>
+<td class="num" data-label="bWAR">-2.8</td>
+<td class="num" data-label="Salary paid">$146.5M</td>
+<td class="num" data-label="Cost per bWAR">n/a</td>
+<td class="num" data-label="Value vs cost">-$176.3M</td>
 </tr>
 <tr>
-<td>Anthony Rendon (LAA)</td>
-<td class="num">7</td>
-<td>257 games, OPS+ 100</td>
-<td class="num">3.9</td>
-<td class="num">$223.0M</td>
-<td class="num">$57.2M</td>
-<td class="num">-$181.5M</td>
+<td data-label="Player">Anthony Rendon (LAA)</td>
+<td class="num" data-label="Seasons">7</td>
+<td data-label="Production">257 games, OPS+ 100</td>
+<td class="num" data-label="bWAR">3.9</td>
+<td class="num" data-label="Salary paid">$223.0M</td>
+<td class="num" data-label="Cost per bWAR">$57.2M</td>
+<td class="num" data-label="Value vs cost">-$181.5M</td>
 </tr>
 <tr>
-<td>Stephen Strasburg (WSH)</td>
-<td class="num">7</td>
-<td>8 starts, 31.3 IP, ERA+ 74</td>
-<td class="num">-0.5</td>
-<td class="num">$223.0M</td>
-<td class="num">n/a</td>
-<td class="num">-$228.3M</td>
+<td data-label="Player">Stephen Strasburg (WSH)</td>
+<td class="num" data-label="Seasons">7</td>
+<td data-label="Production">8 starts, 31.3 IP, ERA+ 74</td>
+<td class="num" data-label="bWAR">-0.5</td>
+<td class="num" data-label="Salary paid">$223.0M</td>
+<td class="num" data-label="Cost per bWAR">n/a</td>
+<td class="num" data-label="Value vs cost">-$228.3M</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -1089,7 +1100,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <p>MLB's cap proposal would limit a free agent who changes teams to five contract years, and a player re-signing with his own club to six (<a href="https://apnews.com/article/mlb-lockout-proposals-ba6e73f6dfbf485817639e446f088991" rel="noopener" target="_blank">AP</a>, <a href="https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/" rel="noopener" target="_blank">CBS Sports</a>). Other leagues already limit length. NBA contracts run at most five years with a player's own team and four elsewhere (<a href="https://cms.nba.com/wp-content/uploads/sites/4/2024/11/2024-25-CBA-101.pdf" rel="noopener" target="_blank">NBA CBA 101</a>). The NHL's new agreement cut its limits from eight and seven years to seven and six starting in 2026-27 (<a href="https://www.nhl.com/news/nhl-new-collective-bargaining-agreement-details" rel="noopener" target="_blank">NHL.com</a>).</p>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/22_contract_length_limit.sql" rel="noopener" target="_blank"><code>sql/analysis/22_contract_length_limit.sql</code></a> splits each long contract in the study into years 1-5 and years 6 and later (seasons through 2026, paid at headline AAV):</p>
 <figure id="figure-6"><figcaption><span class="label">Figure 6</span> Pay and Baseball-Reference WAR after year five of each long contract, through 2026</figcaption><img alt="Pay and Baseball-Reference WAR after year five of each long contract, through 2026" loading="lazy" src="img/contract_length_limit.svg" width="960"/><p class="source">Source: Baseball-Reference (bWAR); contract terms from AP, ESPN and MLB.com (data/reference/notable_contracts.csv). Pay is headline AAV, with 2020 prorated. Orange: pay after year five that returned no value. Blue: pay after year five that did.</p></figure>
-<div class="table-block"><p class="table-caption"><span class="label">Table 15</span> Contract value before and after year five</p><div aria-label="Table 15" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 15</span> Contract value before and after year five</p><div aria-label="Table 15" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Player</th>
@@ -1103,54 +1114,54 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>Albert Pujols (LAA)</td>
-<td class="num">10</td>
-<td class="num">14.9</td>
-<td class="num">$120.0M</td>
-<td class="num">5</td>
-<td class="num">-2.3</td>
-<td class="num">$104.9M</td>
+<td data-label="Player">Albert Pujols (LAA)</td>
+<td class="num" data-label="Contract years">10</td>
+<td class="num" data-label="bWAR, years 1-5">14.9</td>
+<td class="num" data-label="Pay, years 1-5">$120.0M</td>
+<td class="num" data-label="Seasons after year 5">5</td>
+<td class="num" data-label="bWAR after year 5">-2.3</td>
+<td class="num" data-label="Pay after year 5">$104.9M</td>
 </tr>
 <tr>
-<td>Anthony Rendon (LAA)</td>
-<td class="num">7</td>
-<td class="num">3.9</td>
-<td class="num">$153.0M</td>
-<td class="num">2</td>
-<td class="num">0.0</td>
-<td class="num">$70.0M</td>
+<td data-label="Player">Anthony Rendon (LAA)</td>
+<td class="num" data-label="Contract years">7</td>
+<td class="num" data-label="bWAR, years 1-5">3.9</td>
+<td class="num" data-label="Pay, years 1-5">$153.0M</td>
+<td class="num" data-label="Seasons after year 5">2</td>
+<td class="num" data-label="bWAR after year 5">0.0</td>
+<td class="num" data-label="Pay after year 5">$70.0M</td>
 </tr>
 <tr>
-<td>Stephen Strasburg (WSH)</td>
-<td class="num">7</td>
-<td class="num">-0.5</td>
-<td class="num">$153.0M</td>
-<td class="num">2</td>
-<td class="num">0.0</td>
-<td class="num">$70.0M</td>
+<td data-label="Player">Stephen Strasburg (WSH)</td>
+<td class="num" data-label="Contract years">7</td>
+<td class="num" data-label="bWAR, years 1-5">-0.5</td>
+<td class="num" data-label="Pay, years 1-5">$153.0M</td>
+<td class="num" data-label="Seasons after year 5">2</td>
+<td class="num" data-label="bWAR after year 5">0.0</td>
+<td class="num" data-label="Pay after year 5">$70.0M</td>
 </tr>
 <tr>
-<td>Chris Davis (BAL)</td>
-<td class="num">7</td>
-<td class="num">-2.8</td>
-<td class="num">$100.5M</td>
-<td class="num">2</td>
-<td class="num">0.0</td>
-<td class="num">$46.0M</td>
+<td data-label="Player">Chris Davis (BAL)</td>
+<td class="num" data-label="Contract years">7</td>
+<td class="num" data-label="bWAR, years 1-5">-2.8</td>
+<td class="num" data-label="Pay, years 1-5">$100.5M</td>
+<td class="num" data-label="Seasons after year 5">2</td>
+<td class="num" data-label="bWAR after year 5">0.0</td>
+<td class="num" data-label="Pay after year 5">$46.0M</td>
 </tr>
 <tr>
-<td>Mookie Betts (LAD)</td>
-<td class="num">12</td>
-<td class="num">28.9</td>
-<td class="num">$152.1M</td>
-<td class="num">1</td>
-<td class="num">3.8</td>
-<td class="num">$30.4M</td>
+<td data-label="Player">Mookie Betts (LAD)</td>
+<td class="num" data-label="Contract years">12</td>
+<td class="num" data-label="bWAR, years 1-5">28.9</td>
+<td class="num" data-label="Pay, years 1-5">$152.1M</td>
+<td class="num" data-label="Seasons after year 5">1</td>
+<td class="num" data-label="bWAR after year 5">3.8</td>
+<td class="num" data-label="Pay after year 5">$30.4M</td>
 </tr>
 </tbody>
 </table></div></div>
 <ul>
-<li><strong>The limit removes the tail.</strong> The four failed deals paid $290.9M after year five for -2.3 bWAR combined. Pujols is the clearest case: 14.9 bWAR in years 1-5, then -2.3 over the last five seasons. This fits the general aging pattern: a player past 30 loses about 0.5 WAR a year on average (<a href="https://library.fangraphs.com/principles/aging-curve/" rel="noopener" target="_blank">FanGraphs Sabermetrics Library</a>).</li>
+<li><strong>The limit removes the tail.</strong> At headline average salary, the four failed deals cost $290.9M after year five for -2.3 bWAR combined. Pujols is the clearest case: 14.9 bWAR in years 1-5, then -2.3 over the last five seasons. This fits the general aging pattern: a player past 30 loses about 0.5 WAR a year on average (<a href="https://library.fangraphs.com/principles/aging-curve/" rel="noopener" target="_blank">FanGraphs Sabermetrics Library</a>).</li>
 <li><strong>It does not remove injury risk.</strong> Rendon, Strasburg and Davis were already failing inside the first five years ($406.5M for 0.6 bWAR combined). A shorter term limits how long a bad deal lasts, not whether it goes bad.</li>
 <li><strong>It cuts both ways.</strong> Betts was still worth more than his pay in year six, and Ohtani and Freeman have produced 23+ bWAR each so far. A limit ends deals that work as well as deals that fail, and it takes long-term security from players. The union called the proposal part of "a litany of additional restrictions on player rights" (<a href="https://www.cbssports.com/mlb/news/mlb-cba-negotiations-timeline-2026/" rel="noopener" target="_blank">CBS Sports</a>).</li>
 <li><strong>It interacts with the tax</strong> (inference, not modeled). Long terms and deferrals spread a contract's value and lower its luxury-tax AAV. Ohtani's deal counts about $46M a year, not $70M. Fewer years for the same money means a higher AAV, so the biggest payrolls would reach the tax thresholds sooner.</li>
@@ -1159,7 +1170,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <h3 id="11-cardinals-deep-dive">11. Cardinals deep dive</h3>
 <figure id="figure-7"><figcaption><span class="label">Figure 7</span> Cardinals opening-day payroll relative to the league average, 2006-2026</figcaption><img alt="Cardinals opening-day payroll relative to the league average, 2006-2026" loading="lazy" src="img/cardinals_payroll_index.svg" width="960"/><p class="source">Source: Cot's Baseball Contracts. 1.0x is the league-average opening-day payroll. Orange shading marks seasons below average; the open marker is 2020.</p></figure>
 <p>From 2006 to 2024, St. Louis's opening-day payroll was never below 0.97x the league average, and it won the 2006 and 2011 World Series in that stretch. It fell to 0.82x in 2025 and 0.57x in 2026, the lowest of the 21 seasons (<a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/20_cardinals_long_run.sql" rel="noopener" target="_blank"><code>sql/analysis/20_cardinals_long_run.sql</code></a>).</p>
-<div class="table-block"><p class="table-caption"><span class="label">Table 16</span> Cardinals deep dive</p><div aria-label="Table 16" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 16</span> Cardinals deep dive</p><div aria-label="Table 16" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Season</th>
@@ -1172,52 +1183,52 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>2021</td>
-<td class="num">$198.4M</td>
-<td class="num">9</td>
-<td class="num">+$68.7M</td>
-<td class="num">90-72</td>
-<td>Wild Card Series</td>
+<td data-label="Season">2021</td>
+<td class="num" data-label="CBT payroll">$198.4M</td>
+<td class="num" data-label="Rank">9</td>
+<td class="num" data-label="vs floor-equivalent*">+$68.7M</td>
+<td class="num" data-label="W-L">90-72</td>
+<td data-label="Result">Wild Card Series</td>
 </tr>
 <tr>
-<td>2022</td>
-<td class="num">$174.4M</td>
-<td class="num">13</td>
-<td class="num">+$26.3M</td>
-<td class="num">93-69</td>
-<td>Wild Card Series</td>
+<td data-label="Season">2022</td>
+<td class="num" data-label="CBT payroll">$174.4M</td>
+<td class="num" data-label="Rank">13</td>
+<td class="num" data-label="vs floor-equivalent*">+$26.3M</td>
+<td class="num" data-label="W-L">93-69</td>
+<td data-label="Result">Wild Card Series</td>
 </tr>
 <tr>
-<td>2023</td>
-<td class="num">$186.5M</td>
-<td class="num">16</td>
-<td class="num">+$20.2M</td>
-<td class="num">71-91</td>
-<td>Missed</td>
+<td data-label="Season">2023</td>
+<td class="num" data-label="CBT payroll">$186.5M</td>
+<td class="num" data-label="Rank">16</td>
+<td class="num" data-label="vs floor-equivalent*">+$20.2M</td>
+<td class="num" data-label="W-L">71-91</td>
+<td data-label="Result">Missed</td>
 </tr>
 <tr>
-<td>2024</td>
-<td class="num">$207.7M</td>
-<td class="num">14</td>
-<td class="num">+$37.8M</td>
-<td class="num">83-79</td>
-<td>Missed</td>
+<td data-label="Season">2024</td>
+<td class="num" data-label="CBT payroll">$207.7M</td>
+<td class="num" data-label="Rank">14</td>
+<td class="num" data-label="vs floor-equivalent*">+$37.8M</td>
+<td class="num" data-label="W-L">83-79</td>
+<td data-label="Result">Missed</td>
 </tr>
 <tr>
-<td>2025</td>
-<td class="num">$153.5M</td>
-<td class="num">19</td>
-<td class="num">−$20.4M</td>
-<td class="num">78-84</td>
-<td>Missed</td>
+<td data-label="Season">2025</td>
+<td class="num" data-label="CBT payroll">$153.5M</td>
+<td class="num" data-label="Rank">19</td>
+<td class="num" data-label="vs floor-equivalent*">−$20.4M</td>
+<td class="num" data-label="W-L">78-84</td>
+<td data-label="Result">Missed</td>
 </tr>
 <tr>
-<td>2026</td>
-<td class="num">$107.2M</td>
-<td class="num">28</td>
-<td class="num">−$73.0M</td>
-<td class="num">77-85</td>
-<td>Missed</td>
+<td data-label="Season">2026</td>
+<td class="num" data-label="CBT payroll">$107.2M</td>
+<td class="num" data-label="Rank">28</td>
+<td class="num" data-label="vs floor-equivalent*">−$73.0M</td>
+<td class="num" data-label="W-L">77-85</td>
+<td data-label="Result">Missed</td>
 </tr>
 </tbody>
 </table></div></div>
@@ -1226,7 +1237,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <h3 id="12-policy-options-compared-2026-payroll">12. Policy options compared (2026 payroll)</h3>
 <p><a href="https://github.com/michaeluretzky/mlb-payroll-competitive-balance/blob/main/sql/analysis/18_policy_scenarios.sql" rel="noopener" target="_blank"><code>sql/analysis/18_policy_scenarios.sql</code></a> applies each rule to every club's 2026 luxury-tax payroll and assumes full compliance with no other changes. These are static estimates, not predictions of how clubs would behave.</p>
 <figure id="figure-8"><figcaption><span class="label">Figure 8</span> Highest-to-lowest club payroll ratio under each policy option</figcaption><img alt="Highest-to-lowest club payroll ratio under each policy option" loading="lazy" src="img/policy_scenarios.svg" width="960"/><p class="source">Source: author's static scenarios on 2026 luxury-tax payroll (sql/analysis/18_policy_scenarios.sql). Assumes full compliance and no other changes.</p></figure>
-<div class="table-block"><p class="table-caption"><span class="label">Table 17</span> Policy options compared (2026 payroll)</p><div aria-label="Table 17" class="table-scroll" role="region" tabindex="0"><table>
+<div class="table-block"><p class="table-caption"><span class="label">Table 17</span> Policy options compared (2026 payroll)</p><div aria-label="Table 17" class="table-scroll" role="region" tabindex="0"><table class="stack">
 <thead>
 <tr>
 <th>Scenario</th>
@@ -1239,59 +1250,67 @@ footer p{margin:0 0 8px;max-width:80ch}
 </thead>
 <tbody>
 <tr>
-<td>A. Status quo</td>
-<td class="num">0</td>
-<td class="num">-</td>
-<td class="num">-</td>
-<td class="num">5.13x</td>
-<td class="num">0.229</td>
+<td data-label="Scenario">A. Status quo</td>
+<td class="num" data-label="Clubs changed">0</td>
+<td class="num" data-label="Added pay">-</td>
+<td class="num" data-label="Removed pay">-</td>
+<td class="num" data-label="Top/bottom ratio">5.13x</td>
+<td class="num" data-label="Payroll Gini">0.229</td>
 </tr>
 <tr>
-<td>B. MLB proposal: floor $180.2M + cap $258.2M</td>
-<td class="num">20</td>
-<td class="num">+$661.8M</td>
-<td class="num">-$507.8M</td>
-<td class="num">1.43x</td>
-<td class="num">0.085</td>
+<td data-label="Scenario">B. MLB proposal: floor $180.2M + cap $258.2M</td>
+<td class="num" data-label="Clubs changed">20</td>
+<td class="num" data-label="Added pay">+$661.8M</td>
+<td class="num" data-label="Removed pay">-$507.8M</td>
+<td class="num" data-label="Top/bottom ratio">1.43x</td>
+<td class="num" data-label="Payroll Gini">0.085</td>
 </tr>
 <tr>
-<td>C. Floor only, $180.2M</td>
-<td class="num">12</td>
-<td class="num">+$661.8M</td>
-<td class="num">-</td>
-<td class="num">2.40x</td>
-<td class="num">0.142</td>
+<td data-label="Scenario">C. Floor only, $180.2M</td>
+<td class="num" data-label="Clubs changed">12</td>
+<td class="num" data-label="Added pay">+$661.8M</td>
+<td class="num" data-label="Removed pay">-</td>
+<td class="num" data-label="Top/bottom ratio">2.40x</td>
+<td class="num" data-label="Payroll Gini">0.142</td>
 </tr>
 <tr>
-<td>D. Floor = 50% of each club's revenue</td>
-<td class="num">16</td>
-<td class="num">+$452.0M</td>
-<td class="num">-</td>
-<td class="num">3.62x</td>
-<td class="num">0.184</td>
+<td data-label="Scenario">D. Floor = 50% of each club's revenue</td>
+<td class="num" data-label="Clubs changed">16</td>
+<td class="num" data-label="Added pay">+$452.0M</td>
+<td class="num" data-label="Removed pay">-</td>
+<td class="num" data-label="Top/bottom ratio">3.62x</td>
+<td class="num" data-label="Payroll Gini">0.184</td>
 </tr>
 <tr>
-<td>G. Players' counter: $150M floor, no cap</td>
-<td class="num">11</td>
-<td class="num">+$303.3M</td>
-<td class="num">-</td>
-<td class="num">2.89x</td>
-<td class="num">0.182</td>
+<td data-label="Scenario">G. Players' counter: $150M floor, no cap</td>
+<td class="num" data-label="Clubs changed">11</td>
+<td class="num" data-label="Added pay">+$303.3M</td>
+<td class="num" data-label="Removed pay">-</td>
+<td class="num" data-label="Top/bottom ratio">2.89x</td>
+<td class="num" data-label="Payroll Gini">0.182</td>
 </tr>
 </tbody>
 </table></div></div>
 <p>For scale, clubs over the tax threshold owed an estimated $489.7M in luxury tax for 2026, about 74% of the $661.8M floor gap. Doubling tax rates would double that bill on a static basis ($979.3M), though in practice clubs would likely spend less to avoid it.</p>
 <p>Most of the drop in payroll inequality comes from the floor. A cap is what takes money out of player salaries.</p>
 <h2 id="both-sides-of-the-cap-debate">Both sides of the cap debate</h2>
-<p><strong>MLB's case.</strong> The league frames the cap as a fix for payroll disparity and cost certainty. Outside Milwaukee's 2026 title, the previous eight champions had top-10 payrolls (<a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>). MLB spokesperson Glen Caplin said the proposal is about "fixing the payroll disparity" (<a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a>). MLB proposes tying payroll to a 50/50 split of revenue, limiting free-agent deals to five years and 15% of the cap, and banning deferred pay (<a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>, <a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a>). This study supports part of that case: the top payroll quartile won half of the last 20 titles, and spending at the top is the most concentrated since at least 2006.</p>
-<p><strong>The players' case.</strong> The MLBPA sees a cap as a limit on wages. Players have proposed a floor with penalties for clubs below $150M, a $300M luxury-tax threshold in 2027 and a $1.5M minimum salary (<a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>). Players' share of revenue has fallen to about 49%, from 52% in 2015 and 58% in 2004, according to figures cited by <a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>. This study's 2025 estimate is similar: 49.1% of Forbes revenue. The study also supports the players' point that low payrolls are often a choice: the five lowest spenders reported operating profits while spending under 40% of revenue. MLBPA executive director Bruce Meyer said the sides are "very far apart" (<a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a>).</p>
+<p><strong>MLB's case.</strong> The league frames the cap as a fix for payroll disparity and cost certainty. Sportico reports that the eight champions before Milwaukee each had a top-10 payroll (<a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>). This study's data mostly agrees: seven of those eight had a top-10 opening-day payroll, and the exception is Atlanta in 2021 (14th on opening day, 13th by luxury-tax payroll). MLB spokesperson Glen Caplin said the proposal is about "fixing the payroll disparity" (<a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a>). MLB proposes tying payroll to a 50/50 split of revenue, limiting free-agent deals to five years and 15% of the cap, and banning deferred pay (<a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>, <a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a>). This study supports part of that case: the top payroll quartile won half of the last 20 titles, and spending at the top is the most concentrated since at least 2006.</p>
+<p><strong>The players' case.</strong> The MLBPA sees a cap as a limit on wages. Players have proposed a floor with penalties for clubs below $150M, a $300M luxury-tax threshold in 2027 and a $1.5M minimum salary (<a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>). Players' share of revenue has fallen to about 49%, from 52% in 2015 and 58% in 2004, according to figures cited by <a href="https://www.sportico.com/leagues/baseball/2026/mlb-labor-fight-lockout-future-salary-cap-cba-1234956712/" rel="noopener" target="_blank">Sportico</a>. This study's 2025 estimate is similar: 49.1% of Forbes revenue. The study also supports the players' point that low payrolls are often a choice: the five lowest spenders reported operating profits while spending under 40% of revenue. MLBPA interim executive director Bruce Meyer said the sides are "very far apart" (<a href="https://apnews.com/article/f824291a93bca89a0cf82e953a67e6ce" rel="noopener" target="_blank">AP</a>).</p>
 <h2 id="how-a-cap-could-hurt-the-sport">How a cap could hurt the sport</h2>
-<p>A cap is not free. Hockey and baseball's own history show four costs.</p>
+<p>A cap is not free. Hockey and baseball's own history show four costs, and the NHL's current position shows they last.</p>
 <ul>
 <li><strong>Lost seasons.</strong> The NHL locked out its players for about 10 months in 2004-05 over its push for a salary cap and became the first North American league to cancel an entire season, all 1,230 games and the Stanley Cup playoffs (<a href="https://www.cbsnews.com/news/hockey-season-in-deep-freeze/" rel="noopener" target="_blank">CBS News</a>, <a href="https://www.seattletimes.com/sports/nhl-players-reach-deal/" rel="noopener" target="_blank">Seattle Times</a>, <a href="https://www.sportsbusinessjournal.com/Journal/Issues/2018/04/30/Labor-and-Agents/Labor-relations/" rel="noopener" target="_blank">Sports Business Journal</a>). The cap did not end the fighting: the NHL locked out again for 119 days in 2012-13, and players' share of hockey revenue was cut from 57% to 50% (<a href="https://www.sportsbusinessjournal.com/Journal/Issues/2018/04/30/Labor-and-Agents/Labor-relations/" rel="noopener" target="_blank">Sports Business Journal</a>). Baseball has already paid this price once. MLB owners' last firm cap proposal, in 1994, led to a 7.5-month strike and the first canceled World Series in 90 years (<a href="https://apnews.com/article/mlb-salary-cap-96cc8ac5ee5328f3d5c904c55d7cc60f" rel="noopener" target="_blank">AP</a>), with 921 games lost across 1994 and 1995 (<a href="https://www.ebsco.com/research-starters/sports-and-leisure/baseball-strike-forces-cancellation-world-series/" rel="noopener" target="_blank">EBSCO</a>).</li>
 <li><strong>Pay held back through escrow.</strong> A cap tied to a fixed revenue split means players' pay moves with league revenue. NHL players have part of each paycheck held in escrow to keep the 50-50 split. In 2018-19, players lost 9.65% of their salaries that way (<a href="https://abc7news.com/post/olympics-flat-salary-cap-changes-to-free-agency-biggest-takeaways-of-the-nhls-new-cba/6312021/" rel="noopener" target="_blank">ABC7/ESPN</a>). When the pandemic stopped play in 2019-20, players ran up an escrow debt of about $1.5 billion, and the cap stayed flat at $81.5M from 2019 to 2022 while they paid it back (<a href="https://www.nhl.com/news/nhl-salary-cap-will-rise-to-88-million-in-2024-25" rel="noopener" target="_blank">NHL.com</a>). MLB's proposal also uses a 50/50 revenue split. Under that kind of system, a 2020-style shock would be charged to future salaries.</li>
-<li><strong>Clubs work around it.</strong> NHL clubs used long-term injured reserve to exceed the cap during the season, because the cap did not apply in the playoffs. Tampa Bay won the 2021 Stanley Cup about $18M over the cap after Nikita Kucherov missed the regular season and returned for Game 1 of the playoffs (<a href="https://www.thecanadianpressnews.ca/sports/nhlers-discuss-long-term-injured-reserve-rules-obviously-a-loophole-in-the-system/article_3a651534-3219-569e-a30f-51d99f330a6c.html" rel="noopener" target="_blank">The Canadian Press</a>). By 2023-24, 69% of NHL teams used the rule to go over the cap (<a href="https://apnews.com/article/nhl-playoffs-injured-reserve-2b1fcc789ed72d496e10b67446eace76" rel="noopener" target="_blank">AP</a>). The league only closed the gap in its 2025 agreement by adding a playoff cap (<a href="https://www.espn.com/nhl/story/_/id/45732725/nhl-nhlpa-cba-new-rules-salary-cap-trades-ebugs-84-games" rel="noopener" target="_blank">ESPN</a>). MLB's push to ban deferrals is the same problem in advance: under a cap, any rule that lowers a contract's counted value becomes a workaround.</li>
-<li><strong>Fewer good players kept together.</strong> Inference, not a measured result in this study: a hard cap forces clubs to break up winning rosters when stars get raises. It also limits how much an owner who wants to reinvest revenue in the team can spend, which is what fans usually ask for.</li>
+<li><strong>Clubs work around it.</strong> NHL clubs used long-term injured reserve to get cap relief during the regular season, then brought those players back for the playoffs, where the cap did not apply. Tampa Bay won the 2021 Stanley Cup about $18M over the cap after Nikita Kucherov missed the regular season and returned for Game 1 of the playoffs (<a href="https://www.thecanadianpressnews.ca/sports/nhlers-discuss-long-term-injured-reserve-rules-obviously-a-loophole-in-the-system/article_3a651534-3219-569e-a30f-51d99f330a6c.html" rel="noopener" target="_blank">The Canadian Press</a>). By 2023-24, 69% of NHL teams used the rule to go over the cap (<a href="https://apnews.com/article/nhl-playoffs-injured-reserve-2b1fcc789ed72d496e10b67446eace76" rel="noopener" target="_blank">AP</a>). MLB's push to ban deferrals is the same problem in advance: under a cap, any rule that lowers a contract's counted value becomes a workaround.</li>
+<li><strong>Fewer good players kept together.</strong> A hard cap forces clubs to break up winning rosters when stars get raises. Colorado traded Mikko Rantanen in January 2025 because it feared it could not fit his next contract under the cap (<a href="https://www.sportsnet.ca/nhl/article/where-the-nhl-salary-cap-could-soar-to-in-the-next-three-years/" rel="noopener" target="_blank">Sportsnet</a>). A cap also limits how much an owner who wants to reinvest revenue in the team can spend, which is what fans usually ask for (inference).</li>
+</ul>
+<p><strong>The NHL today, 21 seasons in.</strong> The cap has not settled hockey's money questions.</p>
+<ul>
+<li><strong>Pay still follows the formula, not the market.</strong> The cap began at $39M in 2005 with a $7.8M maximum salary (<a href="https://apnews.com/article/nhl-salary-cap-af1e5c43c0fce2d25562fd58daab0555" rel="noopener" target="_blank">AP</a>). After the flat years it rose to $88M in 2024-25, $95.5M in 2025-26 and $104M in 2026-27, and it is set at $113.5M for 2027-28 (<a href="https://www.nhl.com/news/topic/catching-up-with/nhl-nhlpa-announce-team-payroll-ranges-for-next-3-seasons-through-2027-28" rel="noopener" target="_blank">NHL.com</a>). Escrow has not been withheld for three seasons, but the post-pandemic formula now holds the cap below revenue. Sportsnet estimates an unadjusted 2026-27 cap of about $128M, and players are tracking to receive only about 43% of revenue through their contracts before a year-end top-up (<a href="https://www.sportsnet.ca/nhl/article/where-the-nhl-salary-cap-could-soar-to-in-the-next-three-years/" rel="noopener" target="_blank">Sportsnet</a>).</li>
+<li><strong>The workarounds needed a second round of rules.</strong> The 2025 agreement, which runs from September 2026 to September 2030, limits LTIR replacements and adds the first playoff cap. ESPN lists title winners that used LTIR space before returning a player for the playoffs: Chicago in 2015, Tampa Bay in 2021, Vegas in 2023 and Florida in 2024 (<a href="https://www.espn.com/nhl/story/_/id/45732725/nhl-nhlpa-cba-new-rules-salary-cap-trades-ebugs-84-games" rel="noopener" target="_blank">ESPN</a>).</li>
+<li><strong>Hockey added the same limits MLB now proposes.</strong> The same agreement cuts maximum terms to seven years to re-sign and six to sign elsewhere, and it phases out deferred salary (<a href="https://www.espn.com/nhl/story/_/id/45732725/nhl-nhlpa-cba-new-rules-salary-cap-trades-ebugs-84-games" rel="noopener" target="_blank">ESPN</a>). Twenty years of a cap did not make those rules unnecessary.</li>
+<li><strong>A cap did not produce more different champions.</strong> From 2006 to 2026, the NHL had 13 different Stanley Cup winners in 21 seasons, including Chicago three times in six years and repeat champions in Pittsburgh, Tampa Bay and Florida (<a href="https://www.nhl.com/news/nhl-stanley-cup-champions-winners-complete-list-287705398" rel="noopener" target="_blank">NHL.com</a>). MLB, with no cap, also had 13 different World Series winners in the same 21 seasons (this study's data). This is a simple count, not a causal test, but it does not support a cap as the path to more winners.</li>
+<li><strong>Labor peace came at a high price.</strong> The current deal gives hockey labor peace through 2030 (<a href="https://www.espn.com/nhl/story/_/id/45732725/nhl-nhlpa-cba-new-rules-salary-cap-trades-ebugs-84-games" rel="noopener" target="_blank">ESPN</a>), but only after a lost season, a second lockout and a 7-point cut in players' revenue share.</li>
 </ul>
 <p>This study's data point the same way. A floor alone delivers about three-quarters of the cap-and-floor's reduction in the top-to-bottom payroll ratio, so most of the competitive-balance benefit is available without the costs above.</p>
 <h2 id="authors-view">Author's view</h2>
@@ -1318,7 +1337,7 @@ footer p{margin:0 0 8px;max-width:80ch}
 <li>Plan for the floor as a three-season commitment, not a one-year number. Under the proposal, St. Louis would need about $540.6M of CBT payroll across the three-season window starting in 2028 and at least $162.2M in 2028 itself. Use 2027, before the system starts, to sign players whose AAV carries into 2028–2030 rather than making one large jump in 2028.</li>
 <li>Spend for efficiency, not just to reach the number. Over 20 seasons, payroll explains about 13% of win variation, and the clubs that beat their payroll most (Milwaukee, Tampa Bay, Cleveland) did it on below-average budgets. Track wins versus payroll expectation and payroll per marginal win as decision KPIs for every commitment.</li>
 <li>Size the upside honestly. On the historical relationship, $73M of added payroll is associated with about 5 more wins: 5.3 (95% CI 3.7–6.8) on the pooled model and 4.8 (1.6–8.0) when each club is compared with its own average. The 2026 slope alone gives 2.7, with an interval that includes zero (−0.7 to 6.2). That is meaningful but not transformative, and it is correlation, not a guarantee. Pair it with player-development investment, not instead of it.</li>
-<li>Keep contracts short and simple. Under a floor, non-deferred money counts in full, and short deals limit the risk shown by Rendon, Strasburg and Pujols. Use one-to-three-year deals and front-loaded salaries to reach the floor, and save long guarantees for players whose health and age profile support them.</li>
+<li>Keep contracts short and simple. Under a floor, non-deferred money counts in full, and short deals limit the risk shown by Rendon, Strasburg, Chris Davis and Pujols. Use one-to-three-year deals with no deferrals to reach the floor, because the floor counts average annual value and short deals add the most to that number with the least long-term risk, and save long guarantees for players whose health and age profile support them.</li>
 </ol>
 <p>For the league-level debate: the cap-and-floor would sharply cut payroll inequality (Gini −63%), but a floor alone gets most of the way there without cutting player pay (Gini −38%). On-field parity was already improving from 2021 to 2026 while payroll spread widened, so a floor works more as a spending guarantee than as a parity fix.</p>
 <h2 id="limitations">Limitations</h2>

@@ -78,6 +78,13 @@ for i, t in enumerate(soup.find_all("table"), start=1):
                 cs = r.find_all(["th", "td"])
                 if len(cs) > c:
                     cs[c]["class"] = cs[c].get("class", []) + ["num"]
+    heads = [h.get_text(" ", strip=True) for h in rows[0].find_all(["th", "td"])]
+    for r in rows[1:]:
+        for c, cell in enumerate(r.find_all(["th", "td"])):
+            if c < len(heads):
+                cell["data-label"] = heads[c]
+    if ncol > 2:
+        t["class"] = t.get("class", []) + ["stack"]
     wrap = soup.new_tag("div", attrs={"class": "table-block"})
     cap = BeautifulSoup(f'<p class="table-caption"><span class="label">Table {i}</span> {title}</p>', "html.parser")
     scroller = soup.new_tag("div", attrs={"class": "table-scroll", "tabindex": "0", "role": "region", "aria-label": f"Table {i}"})
@@ -235,7 +242,18 @@ footer p{{margin:0 0 8px;max-width:80ch}}
   .layout{{padding:32px 0 64px}}
   article > h2{{font-size:25px;margin-top:48px}}
   article h3{{font-size:19px;margin-top:40px}}
-  table{{font-size:13.5px;min-width:560px}}
+  table{{font-size:14.5px}}
+  td:first-child{{min-width:0}}
+  table.stack thead{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{{display:block;width:100%}}
+  table.stack tr{{padding:10px 0}}
+  table.stack tbody tr+tr{{border-top:1px solid var(--line)}}
+  table.stack tbody tr+tr td{{border-top:0}}
+  table.stack td{{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:3px 0;text-align:right}}
+  table.stack td::before{{content:attr(data-label);flex:0 0 46%;text-align:left;color:var(--muted);font-weight:400}}
+  table.stack td:first-child{{display:block;text-align:left;font-weight:700;color:var(--ink);padding:0 0 4px}}
+  table.stack td:first-child::before{{content:none}}
+  table.stack td.num{{padding-left:0}}
 }}
 @media print{{
   .masthead nav,.toc,.toc-mobile{{display:none}}
